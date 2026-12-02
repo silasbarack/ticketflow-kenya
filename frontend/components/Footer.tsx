@@ -35,7 +35,7 @@ export default function Footer() {
       <div className="container-page">
         <div className="tf-footer-grid">
           <div className="tf-footer-brand">
-            <Link href="/" aria-label="TicketFlow Kenya home"><Logo /></Link>
+            <Link href="/" aria-label="TicketFlow Kenya home"><Logo theme="dark" /></Link>
             <p>Good Events. Brighter People.</p>
           </div>
 

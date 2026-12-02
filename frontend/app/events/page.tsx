@@ -3,11 +3,11 @@
 import { Suspense, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { CalendarDays, SlidersHorizontal } from 'lucide-react';
+import { CalendarDays, MapPin, Search, SlidersHorizontal, Tag } from 'lucide-react';
 import { api } from '@/lib/api';
 import { EventItem } from '@/types';
 import EventGrid from '@/components/EventGrid';
-import HomeHero from '@/components/HomeHero';
+import { CITIES } from '@/components/HomeHero';
 import RecommendedEvents from '@/components/RecommendedEvents';
 
 const categoryOptions = ['all', 'music', 'sports', 'nightlife', 'culture', 'festival', 'technology', 'entertainment', 'motoring'];
@@ -72,14 +72,48 @@ function EventsCatalog() {
 
   return (
     <main className="events-page tf-home">
-      <HomeHero
-        defaults={{
-          q: params.get('q') || undefined,
-          category: params.get('category') || undefined,
-          city: params.get('city') || undefined,
-          date: params.get('date') || undefined,
-        }}
-      />
+      <section className="gp-events-head">
+        <div className="container-page">
+          <span className="gp-mono gp-red">All events · Kenya</span>
+          <h1>What&apos;s on <span className="gp-accent">next.</span></h1>
+          <form action="/events" className="gp-filter-bar" aria-label="Search and filter events">
+            <label className="gp-filter-q">
+              <Search size={18} aria-hidden="true" />
+              <input name="q" type="search" defaultValue={params.get('q') || ''} placeholder="Search events, artists or venues" aria-label="Search events" />
+            </label>
+            <label>
+              <Tag size={17} aria-hidden="true" />
+              <select name="category" defaultValue={params.get('category') || ''} aria-label="Category">
+                <option value="">All categories</option>
+                <option value="music">Concerts</option>
+                <option value="festival">Festivals</option>
+                <option value="culture">Theatre &amp; culture</option>
+                <option value="sports">Sports</option>
+                <option value="technology">Conferences</option>
+                <option value="nightlife">Nightlife</option>
+                <option value="entertainment">Family &amp; entertainment</option>
+              </select>
+            </label>
+            <label>
+              <MapPin size={17} aria-hidden="true" />
+              <select name="city" defaultValue={params.get('city') || ''} aria-label="City">
+                <option value="">All cities</option>
+                {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </label>
+            <label>
+              <CalendarDays size={17} aria-hidden="true" />
+              <select name="date" defaultValue={params.get('date') || ''} aria-label="Date">
+                <option value="">Any date</option>
+                <option value="today">Today</option>
+                <option value="weekend">This weekend</option>
+                <option value="month">Next 30 days</option>
+              </select>
+            </label>
+            <button type="submit" className="gp-btn gp-btn-red">Search</button>
+          </form>
+        </div>
+      </section>
 
       <section className="events-results">
         <div className="container-page">

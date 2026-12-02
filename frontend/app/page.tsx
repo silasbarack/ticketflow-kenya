@@ -1,19 +1,19 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
-  ArrowRight, BadgeCheck, BriefcaseBusiness, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight,
-  Drama, Headphones, LayoutDashboard, MapPin, Martini, Megaphone, Music2, PartyPopper, QrCode, Search,
-  Settings2, ShieldCheck, Smartphone, Sparkles, Star, Ticket, Trophy, UsersRound, Zap,
+  ArrowRight, BriefcaseBusiness, Check, Drama, Martini, Music2, PartyPopper, Trophy, UsersRound,
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { EventItem } from '@/types';
+import { formatCurrency } from '@/lib/format';
+import { SERVICE_FEE_PERCENT } from '@/lib/fees';
 import HomeHero from '@/components/HomeHero';
-import EventCard from '@/components/EventCard';
-import Reveal, { CountUp } from '@/components/Reveal';
+import EventCard, { cardDate, lowestPrice } from '@/components/EventCard';
+import EventPoster from '@/components/EventPoster';
+import Reveal from '@/components/Reveal';
 import { EventCardSkeletonGrid } from '@/components/ui/Skeleton';
 
 const CATEGORIES = [
@@ -23,46 +23,43 @@ const CATEGORIES = [
   { label: 'Sports', icon: Trophy, href: '/events?category=sports' },
   { label: 'Conferences', icon: BriefcaseBusiness, href: '/events?category=technology' },
   { label: 'Nightlife', icon: Martini, href: '/events?category=nightlife' },
-  { label: 'Family Events', icon: UsersRound, href: '/events?category=entertainment' },
-];
-
-const WHY = [
-  { icon: ShieldCheck, title: 'Secure Payments', text: 'Pay safely with M-Pesa STK Push — confirmed directly by Safaricom.' },
-  { icon: Zap, title: 'Fast QR Ticket Delivery', text: 'Get your signed QR e-ticket instantly after payment, by email and in-app.' },
-  { icon: BadgeCheck, title: 'Trusted Organizers', text: 'Every event is reviewed and approved before it goes on sale.' },
-  { icon: Headphones, title: 'Easy Support', text: 'Need help? Our support team is here for you before and after the show.' },
+  { label: 'Family', icon: UsersRound, href: '/events?category=entertainment' },
 ];
 
 const STEPS = [
-  { icon: Search, title: 'Step 1 · Discover', text: 'Browse concerts, festivals, sports and more happening near you.' },
-  { icon: Ticket, title: 'Step 2 · Choose', text: 'Pick your ticket tier and quantity — prices include every fee up front.' },
-  { icon: Smartphone, title: 'Step 3 · Pay with M-Pesa', text: 'Confirm the STK prompt on your phone. No cards, no hassle.' },
-  { icon: QrCode, title: 'Step 4 · Show up', text: 'Your QR ticket lands instantly. Scan at the gate and enjoy the moment.' },
+  { n: '01 — Pick', title: 'Choose your tickets', text: 'Find an event, pick a tier and quantity, and see the full price with the ' + SERVICE_FEE_PERCENT + '% service fee before you pay.' },
+  { n: '02 — Pay', title: 'Confirm on M-Pesa', text: 'An M-Pesa prompt pops up on your phone. Enter your PIN and Safaricom confirms the payment.' },
+  { n: '03 — Go', title: 'Scan in at the gate', text: 'Your QR ticket arrives in the app and by email. One scan at the gate and you are in.' },
 ];
 
-function StepsCard() {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % STEPS.length), 4200);
-    return () => window.clearInterval(id);
-  }, [index]);
-  const step = STEPS[index];
-  const Icon = step.icon;
+const PERKS = [
+  { title: 'Keep your full ticket price', text: 'Buyers pay the ' + SERVICE_FEE_PERCENT + '% service fee, shown before they pay.' },
+  { title: 'Every event reviewed', text: 'Listings are approved before they go on sale.' },
+  { title: 'Live sales and check-ins', text: 'Watch orders and gate scans as they happen.' },
+  { title: 'Gate scanner on your phone', text: 'Scan QR tickets with any smartphone camera.' },
+];
+
+/** The #1 trending event: poster on the left, details on the right, so the poster's own artwork stays unobstructed. */
+function FeaturedEvent({ event }: { event: EventItem }) {
+  const date = cardDate(event.startDateTime);
+  const price = lowestPrice(event);
+  const url = '/events/' + event.slug;
   return (
-    <div className="tf-steps-card" aria-live="polite">
-      <span className="tf-step-icon"><Icon size={24} /></span>
-      <div className="tf-step-body" key={index}>
-        <div className="tf-step-fade">
-          <small>{step.title}</small>
-          <p>{step.text}</p>
-        </div>
-        <div className="tf-step-dots" aria-hidden="true">{STEPS.map((s, i) => <i key={s.title} className={i === index ? 'on' : ''} />)}</div>
-      </div>
-      <div className="tf-step-nav">
-        <button type="button" aria-label="Previous step" onClick={() => setIndex((i) => (i - 1 + STEPS.length) % STEPS.length)}><ChevronLeft size={16} /></button>
-        <button type="button" aria-label="Next step" onClick={() => setIndex((i) => (i + 1) % STEPS.length)}><ChevronRight size={16} /></button>
-      </div>
-    </div>
+    <Link href={url} className="gp-featured">
+      <span className="gp-featured-poster">
+        <EventPoster src={event.posterUrl} alt={event.posterAlt || event.title} priority objectPosition="center" sizes="(max-width: 860px) 100vw, 55vw" />
+      </span>
+      <span className="gp-featured-body">
+        <span className="gp-mono gp-red">#1 trending{event.category?.name ? ' · ' + event.category.name : ''}</span>
+        <span className="gp-featured-title">{event.title}</span>
+        <span className="gp-featured-meta">{date.label} · {event.venue}, {event.city}</span>
+        <span className="gp-tear" aria-hidden="true" />
+        <span className="gp-featured-foot">
+          <span className="gp-featured-price">{price ? <>From {formatCurrency(price)}</> : 'View tickets'}</span>
+          <span className="gp-btn gp-btn-red">Get tickets</span>
+        </span>
+      </span>
+    </Link>
   );
 }
 
@@ -78,103 +75,91 @@ export default function HomePage() {
       .sort((a, b) => Date.parse(a.startDateTime) - Date.parse(b.startDateTime));
   }, [data]);
 
-  const trending = events.slice(0, 5);
-  const cities = new Set(events.map((event) => event.city.trim().toLowerCase())).size;
-  const categories = new Set(events.map((event) => event.category?.slug)).size;
+  const [featured, ...rest] = events;
+  const trending = rest.slice(0, 4);
 
   return (
-    <main className="tf-home">
+    <main className="tf-home gp-home">
       <HomeHero />
 
-      {/* ---------------- Categories ---------------- */}
-      <section className="tf-section tf-categories" id="categories">
-        <div className="container-page">
-          <Reveal className="tf-cat-shell">
-            <div className="tf-cat-intro"><b>Browse by Category</b><small>Find events that match your vibe.</small></div>
-            <div className="tf-cat-row">
-              {CATEGORIES.map(({ label, icon: Icon, href }) => (
-                <Link key={label} href={href} className="tf-cat"><Icon strokeWidth={1.8} /><span>{label}</span></Link>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* ---------------- Trending ---------------- */}
-      <section className="tf-section" style={{ paddingTop: 8 }}>
+      <section className="gp-section">
         <div className="container-page">
-          <Reveal className="tf-section-head">
-            <div><h2>Trending Events</h2><p>Hot events happening across Kenya</p></div>
-            <Link href="/events" className="tf-link">View All Events <ArrowRight size={16} /></Link>
+          <Reveal className="gp-section-head">
+            <h2>Trending <span className="gp-accent">now</span></h2>
+            <Link href="/events" className="tf-link">View all events <ArrowRight size={16} /></Link>
           </Reveal>
-          {isLoading && trending.length === 0 ? (
-            <EventCardSkeletonGrid count={5} />
+          {isLoading && events.length === 0 ? (
+            <EventCardSkeletonGrid count={4} />
           ) : (
-            <div className="tf-event-grid tf-trending">
-              {trending.map((event, index) => (
-                <Reveal key={event.id} delay={index * 90} className="flex">
-                  <EventCard event={event} priority={index < 3} />
-                </Reveal>
-              ))}
-            </div>
+            <>
+              {featured && <Reveal><FeaturedEvent event={featured} /></Reveal>}
+              <div className="gp-card-grid">
+                {trending.map((event, index) => (
+                  <Reveal key={event.id} delay={index * 90} className="flex">
+                    <EventCard event={event} priority={index < 2} />
+                  </Reveal>
+                ))}
+              </div>
+            </>
           )}
         </div>
       </section>
 
-      {/* ---------------- Why ---------------- */}
-      <section className="tf-section" id="about" style={{ paddingTop: 8 }}>
+      {/* ---------------- Categories ---------------- */}
+      <section className="gp-section" id="categories">
         <div className="container-page">
-          <Reveal className="tf-section-head">
-            <div><h2>Why Book With TicketFlow Kenya?</h2><p>A safer, simpler and better way to experience live events.</p></div>
-          </Reveal>
-          <div className="tf-why-grid">
-            {WHY.map(({ icon: Icon, title, text }, index) => (
-              <Reveal key={title} delay={index * 90} className="tf-why-card">
-                <span className="tf-why-icon"><Icon size={24} /></span>
-                <div><h3>{title}</h3><p>{text}</p></div>
+          <Reveal><h2 className="gp-h2-sm">Browse by category</h2></Reveal>
+          <div className="gp-cat-grid">
+            {CATEGORIES.map(({ label, icon: Icon, href }, index) => (
+              <Reveal key={label} delay={index * 50} className="flex">
+                <Link href={href} className="gp-cat"><span><Icon size={22} /></span><b>{label}</b></Link>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ---------------- Organizers ---------------- */}
-      <section className="tf-organizer" id="for-organizers">
+      {/* ---------------- How it works ---------------- */}
+      <section className="gp-section" id="about">
         <div className="container-page">
-          <Reveal className="tf-org-shell">
-            <div className="tf-org-photo">
-              <Image src="/hero-party.jpg" alt="A packed audience at a TicketFlow event" fill sizes="(max-width: 760px) 100vw, 32vw" style={{ objectPosition: '70% 70%' }} />
-              <span className="tf-script">More People<br />More <b>Possibilities</b></span>
+          <Reveal className="gp-steps">
+            <div className="gp-steps-head">
+              <h2>From tap to gate<br /><span className="gp-accent">in three steps.</span></h2>
+              <p>No card and no printing. Prices include every fee before you pay.</p>
             </div>
-            <div className="tf-org-copy">
-              <span className="eyebrow">For event organizers</span>
-              <h2>Sell Tickets With Ease</h2>
-              <p>Reach more people, boost your sales and create amazing events with TicketFlow Kenya. Our platform gives you the tools to manage your events from start to finish.</p>
-              <Link href="/register" className="primary-cta tf-shine">List Your Event <ArrowRight size={17} /></Link>
-            </div>
-            <div className="tf-org-features">
-              <span><LayoutDashboard size={20} /> Simple event management</span>
-              <span><Megaphone size={20} /> Access a wider audience</span>
-              <span><Ticket size={20} /> Secure ticketing &amp; payments</span>
-              <span><Settings2 size={20} /> Dedicated support</span>
-            </div>
+            <ol>
+              {STEPS.map((step) => (
+                <li key={step.n}>
+                  <span className="gp-mono gp-red">{step.n}</span>
+                  <b>{step.title}</b>
+                  <span>{step.text}</span>
+                </li>
+              ))}
+            </ol>
           </Reveal>
         </div>
       </section>
 
-      {/* ---------------- Trust ---------------- */}
-      <section className="tf-trust">
-        <div className="container-page tf-trust-shell">
-          <Reveal className="tf-stats">
-            <div className="tf-stats-title">Loved by event lovers across Kenya</div>
-            <div className="tf-stats-grid">
-              <div className="tf-stat"><CalendarDays size={26} /><span><b><CountUp value={events.length} /></b><small>Upcoming Events</small></span></div>
-              <div className="tf-stat"><MapPin size={26} /><span><b><CountUp value={cities} /></b><small>Cities Across Kenya</small></span></div>
-              <div className="tf-stat"><Star size={26} /><span><b><CountUp value={categories} /></b><small>Event Categories</small></span></div>
-              <div className="tf-stat"><QrCode size={26} /><span><b>24/7</b><small>Ticket Access</small></span></div>
+      {/* ---------------- Organizers ---------------- */}
+      <section className="gp-section" id="for-organizers">
+        <div className="container-page">
+          <Reveal className="gp-org">
+            <div className="gp-org-copy">
+              <span className="gp-mono">For event organizers</span>
+              <h2>Sell out your next event.<br /><span className="gp-accent gp-accent-white">No website needed.</span></h2>
+              <p>List your event, sell tickets through M-Pesa and scan guests in at the gate from your phone.</p>
+              <div className="gp-org-actions">
+                <Link href="/register" className="gp-btn gp-btn-white">Create an event</Link>
+                <Link href="/login" className="gp-btn gp-btn-ghost">Organizer sign in</Link>
+              </div>
             </div>
+            <ul className="gp-org-perks">
+              {PERKS.map((perk) => (
+                <li key={perk.title}><Check size={22} strokeWidth={2.6} aria-hidden="true" /><span><b>{perk.title}</b><small>{perk.text}</small></span></li>
+              ))}
+            </ul>
           </Reveal>
-          <Reveal delay={120}><StepsCard /></Reveal>
         </div>
       </section>
     </main>
