@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { CalendarDays, Heart, MapPin, Share2, Ticket } from 'lucide-react';
+import { Heart, MapPin, Share2, Ticket } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { EventItem } from '@/types';
 import { formatCurrency } from '@/lib/format';
@@ -42,7 +42,7 @@ export default function EventCard({ event, priority = false }: { event: EventIte
   }
 
   return (
-    <article className="tf-event-card">
+    <article className="tf-event-card gp-card">
       <Link href={url} className="tf-event-poster" aria-label={event.title}>
         <EventPoster
           src={event.posterUrl}
@@ -68,13 +68,15 @@ export default function EventCard({ event, priority = false }: { event: EventIte
         <button type="button" aria-label="Share event" onClick={share}><Share2 size={15} /></button>
       </div>
 
-      <div className="tf-event-info">
+      <div className="tf-event-info gp-stub">
+        <span className="gp-mono gp-red">{date.label}</span>
         <Link href={url}><h3>{event.title}</h3></Link>
-        <p><MapPin /> <span>{event.venue}</span></p>
-        <p><CalendarDays /> <span>{date.label}</span></p>
-        <p><MapPin /> <span>{event.city}</span></p>
-        <div className="tf-price">{price ? <>From <b>{formatCurrency(price)}</b></> : <b>View tickets</b>}</div>
-        <Link href={url} className="tf-get-btn">Get Tickets <Ticket size={15} /></Link>
+        <p className="gp-stub-where"><MapPin aria-hidden="true" /> <span>{event.venue}, {event.city}</span></p>
+        <span className="gp-tear" aria-hidden="true" />
+        <div className="gp-stub-foot">
+          <div className="tf-price">{price ? <>From <b>{formatCurrency(price)}</b></> : <b>View tickets</b>}</div>
+          <Link href={url} className="gp-stub-cta">Get tickets <Ticket size={15} aria-hidden="true" /></Link>
+        </div>
       </div>
     </article>
   );

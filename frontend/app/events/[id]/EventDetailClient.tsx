@@ -2,11 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Info, MapPin, Minus, Plus, ShieldCheck, Ticket, Users } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Clock3, Info, MapPin, Minus, Plus, ShieldCheck, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { EventItem, TicketType } from '@/types';
 import { useCart } from '@/hooks/useCart';
 import { formatCurrency } from '@/lib/format';
+import { SERVICE_FEE_PERCENT } from '@/lib/fees';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { api } from '@/lib/api';
@@ -77,31 +78,38 @@ export default function EventDetailClient({ initialEvent }: { initialEvent: Even
   };
 
   return (
-    <main className="event-detail-page">
-      <div className="container-page">
-        <Link href="/events" className="event-back-link"><ArrowLeft size={17} /> Back to events</Link>
-        <section className="event-detail-hero">
-          <div className="event-detail-media">
-            <Image src={event.posterUrl || '/hero-party.jpg'} alt={event.posterAlt || event.title} fill priority sizes="(max-width: 900px) 100vw, 55vw" />
-            <span className="event-detail-category">{event.category.name}</span>
-          </div>
-          <div className="event-detail-copy">
-            {event.isFeatured && <span className="detail-featured"><CheckCircle2 size={15} /> Calendar pick</span>}
-            <h1>{event.title}</h1>
-            {event.subtitle && <p className="event-subtitle">{event.subtitle}</p>}
-            <div className="event-facts">
-              <div><span><CalendarDays /></span><p><b>{eventDateLabel(event.startDateTime)}</b><small>{eventTimeLabel(event.startDateTime)} EAT</small></p></div>
-              <div><span><MapPin /></span><p><b>{event.venue}</b><small>{event.address || event.city}</small></p></div>
-              <div><span><Ticket /></span><p><b>{lowest > 0 ? 'From ' + formatCurrency(lowest) : 'Ticket information available'}</b><small>TicketFlow checkout</small></p></div>
+    <main className="event-detail-page gp-event">
+      <section className="gp-event-band">
+        <div className="gp-event-band-bg" aria-hidden="true">
+          <Image src={event.posterUrl || '/hero-party.jpg'} alt="" fill sizes="100vw" />
+        </div>
+        <div className="container-page">
+          <Link href="/events" className="event-back-link"><ArrowLeft size={17} /> All events</Link>
+          <section className="event-detail-hero">
+            <div className="event-detail-media">
+              <Image src={event.posterUrl || '/hero-party.jpg'} alt={event.posterAlt || event.title} fill priority sizes="(max-width: 900px) 100vw, 55vw" />
             </div>
-            <Link href="#tickets" className="primary-cta">Choose tickets <ArrowUpRight size={18} /></Link>
-            <p className="event-checkout-note"><ShieldCheck size={15} /> Tickets are sold only on TicketFlow Kenya — pay by M-Pesa and get your QR ticket instantly.</p>
-            {event.isDemo && (
-              <p className="event-checkout-note"><Info size={15} /> TicketFlow sample listing — a showcase event, not yet a confirmed booking.</p>
-            )}
-          </div>
-        </section>
+            <div className="event-detail-copy">
+              <span className="gp-mono gp-event-eyebrow">{event.category.name}{event.isFeatured ? ' · Calendar pick' : ''}</span>
+              <h1>{event.title}</h1>
+              {event.subtitle && <p className="event-subtitle">{event.subtitle}</p>}
+              <div className="gp-event-facts">
+                <div><span className="gp-mono">Date</span><b>{eventDateLabel(event.startDateTime)}</b></div>
+                <div><span className="gp-mono">Time</span><b>{eventTimeLabel(event.startDateTime)} EAT</b></div>
+                <div><span className="gp-mono">Venue</span><b>{event.venue}</b><small>{event.address || event.city}</small></div>
+                <div><span className="gp-mono">Tickets</span><b>{lowest > 0 ? 'From ' + formatCurrency(lowest) : 'See tickets'}</b></div>
+              </div>
+              <Link href="#tickets" className="gp-btn gp-btn-red gp-event-cta">Choose tickets <ArrowUpRight size={18} /></Link>
+              <p className="event-checkout-note"><ShieldCheck size={15} /> Tickets are sold only on TicketFlow Kenya. Pay by M-Pesa and get your QR ticket instantly.</p>
+              {event.isDemo && (
+                <p className="event-checkout-note"><Info size={15} /> TicketFlow sample listing — a showcase event, not yet a confirmed booking.</p>
+              )}
+            </div>
+          </section>
+        </div>
+      </section>
 
+      <div className="container-page">
         <section className="event-detail-body">
           <article className="event-about">
             <span className="section-eyebrow">About this event</span>
@@ -114,9 +122,9 @@ export default function EventDetailClient({ initialEvent }: { initialEvent: Even
             </div>
           </article>
 
-          <aside id="tickets" className="ticket-panel">
-            <span className="section-eyebrow">Tickets</span>
-            <h2>Choose your experience</h2>
+          <aside id="tickets" className="ticket-panel gp-ticketbox">
+            <span className="gp-mono gp-red">Tickets</span>
+            <h2>Choose your pass</h2>
             <div className="ticket-tier-list">
               {tiers.map((tier) => {
                 const qty = quantities[tier.id] || 1;
@@ -147,7 +155,9 @@ export default function EventDetailClient({ initialEvent }: { initialEvent: Even
                 );
               })}
             </div>
-            <Link href="/cart" className="primary-cta full">Go to cart <ArrowUpRight size={18} /></Link>
+            <span className="gp-tear" aria-hidden="true" />
+            <Link href="/cart" className="gp-btn gp-btn-red gp-ticketbox-cta">Go to cart <ArrowUpRight size={18} /></Link>
+            <small className="gp-ticketbox-note">Prices plus a {SERVICE_FEE_PERCENT}% service fee, shown at checkout. Pay with M-Pesa.</small>
           </aside>
         </section>
       </div>

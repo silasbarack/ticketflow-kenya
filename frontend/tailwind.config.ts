@@ -78,10 +78,10 @@ const config: Config = {
         line: '#e5e7eb',
       },
       fontFamily: {
-        // Noto Sans everywhere (body, headings and accents), falling back to Arial, then sans-serif.
-        sans: ['var(--font-noto-sans)', 'Noto Sans', 'Arial', 'sans-serif'],
-        display: ['var(--font-noto-sans)', 'Noto Sans', 'Arial', 'sans-serif'],
-        script: ['var(--font-noto-sans)', 'Noto Sans', 'Arial', 'sans-serif'],
+        // Body/UI: Plus Jakarta Sans. Headings: Bricolage Grotesque. Accents: Instrument Serif (italic).
+        sans: ['var(--font-body)', 'Plus Jakarta Sans', 'Arial', 'sans-serif'],
+        display: ['var(--font-display)', 'Bricolage Grotesque', 'var(--font-body)', 'Arial', 'sans-serif'],
+        script: ['var(--font-accent)', 'Instrument Serif', 'Georgia', 'serif'],
       },
       borderRadius: {
         // Inputs/selects. Buttons opt into a full pill via `rounded-full`.
