@@ -249,7 +249,7 @@ h1, h2, h3, .font-display { font-family: var(--tf-display); }
 .tf-hero-toast small { display: block; font-size: 12px; color: var(--tf-muted); }
 
 /* Marquee */
-.tf-marquee { position: relative; overflow: hidden; background: var(--tf-red); color: #fff; padding: 12px 0; transform: rotate(-1deg); margin: 8px -10px 0; }
+.tf-marquee { position: relative; overflow: hidden; background: var(--tf-red); color: #fff; padding: 12px 0; margin: 8px 0 0; }
 .tf-marquee-track { display: flex; width: max-content; gap: 36px; animation: tf-marquee 38s linear infinite; }
 .tf-marquee:hover .tf-marquee-track { animation-play-state: paused; }
 .tf-marquee-track span { display: inline-flex; align-items: center; gap: 36px; font-family: var(--tf-display); font-size: 15px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
