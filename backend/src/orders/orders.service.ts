@@ -214,7 +214,14 @@ export class OrdersService {
   async findOne(userId: string, role: string, id: string) {
     const order = await this.prisma.order.findUnique({
       where: { id },
-      include: { items: { include: { ticketType: true } }, event: true, payments: true, tickets: true },
+      // The confirmation page shows each ticket's tier and face value, so the
+      // tickets need their ticket type, not just its id.
+      include: {
+        items: { include: { ticketType: true } },
+        event: true,
+        payments: true,
+        tickets: { include: { ticketType: true } },
+      },
     });
     if (!order) throw new NotFoundException('Order not found');
     if (role !== 'ADMIN' && order.userId !== userId) {
