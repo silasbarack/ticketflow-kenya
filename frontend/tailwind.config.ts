@@ -78,10 +78,10 @@ const config: Config = {
         line: '#e5e7eb',
       },
       fontFamily: {
-        // Body/UI: Plus Jakarta Sans. Headings: Bricolage Grotesque. Accents: Instrument Serif (italic).
-        sans: ['var(--font-body)', 'Plus Jakarta Sans', 'Arial', 'sans-serif'],
-        display: ['var(--font-display)', 'Bricolage Grotesque', 'var(--font-body)', 'Arial', 'sans-serif'],
-        script: ['var(--font-accent)', 'Instrument Serif', 'Georgia', 'serif'],
+        // Roboto everywhere: body, headings and the italic script.
+        sans: ['var(--font-roboto)', 'Roboto', 'Arial', 'sans-serif'],
+        display: ['var(--font-roboto)', 'Roboto', 'Arial', 'sans-serif'],
+        script: ['var(--font-roboto)', 'Roboto', 'Arial', 'sans-serif'],
       },
       borderRadius: {
         // "Poster Wall": sharp corners everywhere except true circles (`rounded-full`).
