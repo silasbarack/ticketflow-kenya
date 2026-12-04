@@ -5,7 +5,7 @@ const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={clsx('rounded-2xl border border-line bg-white shadow-card', className)}
+      className={clsx('rounded-2xl border-[2.5px] border-[#111116] bg-white shadow-card', className)}
       {...props}
     />
   ),

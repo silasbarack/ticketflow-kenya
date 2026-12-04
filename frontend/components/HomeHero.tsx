@@ -1,6 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Sparkles } from 'lucide-react';
 import Logo from '@/components/Logo';
 import SiteQrCode from '@/components/SiteQrCode';
 
@@ -16,9 +15,10 @@ const QUICK_FILTERS = [
 ];
 
 /**
- * The "Gate Pass" home hero: headline and quick filters on a night-event photo,
- * beside a phone that floats gently and shows a real, scannable QR code for
- * this site's events. City shortcuts sit underneath.
+ * The "Poster Wall" home hero: a red poster panel with the headline and quick
+ * filters, beside a phone that floats gently and shows a real, scannable QR code
+ * for this site's events. Underneath, the red ribbon scrolls Kenya's major towns;
+ * each town links to its events.
  */
 export default function HomeHero() {
   return (
@@ -26,15 +26,12 @@ export default function HomeHero() {
       <section className="gp-hero-wrap">
         <div className="container-page">
           <div className="gp-hero">
-            <div className="gp-hero-bg" aria-hidden="true">
-              <Image src="/hero-party.jpg" alt="" fill priority sizes="100vw" />
-            </div>
-
+            <span className="gp-hero-watermark" aria-hidden="true">TicketFlow · TicketFlow · TicketFlow</span>
             <div className="gp-hero-copy">
-              <span className="gp-mono gp-hero-kicker tf-rise">Admit one · Kenya&apos;s event pass</span>
+              <span className="gp-sticker tf-rise">Now on sale</span>
               <h1 className="tf-rise" style={{ '--d': '80ms' } as React.CSSProperties}>
-                Discover Kenya&apos;s<br />
-                <span className="gp-accent">best events.</span>
+                Kenya.<br />Live.<br />
+                <span className="gp-hero-pop">Tonight.</span>
               </h1>
               <p className="gp-hero-lead tf-rise" style={{ '--d': '160ms' } as React.CSSProperties}>
                 Concerts, festivals, theatre and sport across Kenya. Pick your tickets, pay with M-Pesa,
@@ -65,14 +62,23 @@ export default function HomeHero() {
             </div>
           </div>
 
-          <nav className="gp-cities" aria-label="Events by city">
-            <span className="gp-mono">Cities</span>
-            {CITIES.map((city) => (
-              <Link key={city} href={'/events?city=' + encodeURIComponent(city)}>{city}</Link>
-            ))}
-          </nav>
         </div>
       </section>
+
+      <nav className="tf-marquee gp-ribbon" aria-label="Events by town">
+        <div className="tf-marquee-track">
+          {[0, 1].map((copy) => (
+            <span key={copy} aria-hidden={copy === 1 ? true : undefined}>
+              {CITIES.map((city) => (
+                <span key={city + copy}>
+                  <Sparkles size={14} aria-hidden="true" />
+                  <Link href={'/events?city=' + encodeURIComponent(city)} tabIndex={copy === 1 ? -1 : undefined}>{city}</Link>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </nav>
     </>
   );
 }

@@ -5,11 +5,11 @@ export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'dan
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-600 text-white shadow-glow hover:bg-brand-700 hover:shadow-elevated',
-  secondary: 'bg-navy-900 text-white shadow-soft hover:bg-navy-800',
-  outline: 'border border-line bg-white text-navy-900 shadow-soft hover:border-brand-300 hover:text-brand-700',
+  primary: 'border-2 border-[#111116] bg-brand-600 text-white shadow-glow hover:bg-brand-700',
+  secondary: 'border-2 border-[#111116] bg-[#111116] text-white shadow-[4px_4px_0_#e6002d] hover:bg-navy-800',
+  outline: 'border-2 border-[#111116] bg-white text-navy-900 shadow-soft hover:text-brand-700',
   ghost: 'text-navy-700 hover:bg-brand-50 hover:text-brand-700',
-  danger: 'bg-danger-600 text-white hover:bg-danger-700',
+  danger: 'border-2 border-[#111116] bg-danger-600 text-white shadow-soft hover:bg-danger-700',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -30,8 +30,8 @@ export function buttonVariants({
   className?: string;
 } = {}) {
   return clsx(
-    'inline-flex min-h-[44px] items-center justify-center rounded-xl font-extrabold tracking-[-0.01em]',
-    'transition duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50',
+    'inline-flex min-h-[44px] items-center justify-center rounded-xl font-extrabold uppercase tracking-[0.04em]',
+    'transition duration-150 hover:-translate-x-px hover:-translate-y-px active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50',
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     fullWidth && 'w-full',

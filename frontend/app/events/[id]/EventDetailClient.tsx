@@ -90,7 +90,7 @@ export default function EventDetailClient({ initialEvent }: { initialEvent: Even
               <Image src={event.posterUrl || '/hero-party.jpg'} alt={event.posterAlt || event.title} fill priority sizes="(max-width: 900px) 100vw, 55vw" />
             </div>
             <div className="event-detail-copy">
-              <span className="gp-mono gp-event-eyebrow">{event.category.name}{event.isFeatured ? ' · Calendar pick' : ''}</span>
+              <span className="gp-sticker gp-event-eyebrow">{event.category.name}{event.isFeatured ? ' · Calendar pick' : ''}</span>
               <h1>{event.title}</h1>
               {event.subtitle && <p className="event-subtitle">{event.subtitle}</p>}
               <div className="gp-event-facts">

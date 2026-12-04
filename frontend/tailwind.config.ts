@@ -84,17 +84,22 @@ const config: Config = {
         script: ['var(--font-accent)', 'Instrument Serif', 'Georgia', 'serif'],
       },
       borderRadius: {
-        // Inputs/selects. Buttons opt into a full pill via `rounded-full`.
-        btn: '12px',
-        card: '18px',
-        panel: '24px',
+        // "Poster Wall": sharp corners everywhere except true circles (`rounded-full`).
+        btn: '0px',
+        card: '0px',
+        panel: '0px',
+        lg: '0px',
+        xl: '0px',
+        '2xl': '0px',
+        '3xl': '0px',
       },
       boxShadow: {
-        soft: '0 4px 16px -10px rgba(15,23,42,0.18), 0 1px 3px rgba(15,23,42,0.06)',
-        card: '0 16px 40px -26px rgba(15,23,42,0.28), 0 2px 6px rgba(15,23,42,0.05)',
-        elevated: '0 30px 80px -30px rgba(15,23,42,0.38)',
-        // Primary CTA halo — brand red at low alpha, never used to carry meaning.
-        glow: '0 16px 34px -18px rgba(230,0,45,0.72)',
+        // Hard offset "print" shadows in ink, the Poster Wall signature.
+        soft: '3px 3px 0 #111116',
+        card: '5px 5px 0 #111116',
+        elevated: '8px 8px 0 #111116',
+        // Primary CTA shadow — still never used to carry meaning.
+        glow: '4px 4px 0 #111116',
       },
       maxWidth: {
         container: '1280px',

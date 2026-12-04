@@ -50,7 +50,7 @@ function FeaturedEvent({ event }: { event: EventItem }) {
         <EventPoster src={event.posterUrl} alt={event.posterAlt || event.title} priority objectPosition="center" sizes="(max-width: 860px) 100vw, 55vw" />
       </span>
       <span className="gp-featured-body">
-        <span className="gp-mono gp-red">#1 trending{event.category?.name ? ' · ' + event.category.name : ''}</span>
+        <span className="gp-sticker">#1 trending{event.category?.name ? ' · ' + event.category.name : ''}</span>
         <span className="gp-featured-title">{event.title}</span>
         <span className="gp-featured-meta">{date.label} · {event.venue}, {event.city}</span>
         <span className="gp-tear" aria-hidden="true" />
@@ -86,7 +86,7 @@ export default function HomePage() {
       <section className="gp-section">
         <div className="container-page">
           <Reveal className="gp-section-head">
-            <h2>Trending <span className="gp-accent">now</span></h2>
+            <h2>Hot <span className="gp-accent">this week</span></h2>
             <Link href="/events" className="tf-link">View all events <ArrowRight size={16} /></Link>
           </Reveal>
           {isLoading && events.length === 0 ? (
@@ -109,7 +109,7 @@ export default function HomePage() {
       {/* ---------------- Categories ---------------- */}
       <section className="gp-section" id="categories">
         <div className="container-page">
-          <Reveal><h2 className="gp-h2-sm">Browse by category</h2></Reveal>
+          <Reveal><h2 className="gp-h2-sm">Pick your scene</h2></Reveal>
           <div className="gp-cat-grid">
             {CATEGORIES.map(({ label, icon: Icon, href }, index) => (
               <Reveal key={label} delay={index * 50} className="flex">

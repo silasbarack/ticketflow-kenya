@@ -74,8 +74,8 @@ function EventsCatalog() {
     <main className="events-page tf-home">
       <section className="gp-events-head">
         <div className="container-page">
-          <span className="gp-mono gp-red">All events · Kenya</span>
-          <h1>What&apos;s on <span className="gp-accent">next.</span></h1>
+          <span className="gp-sticker">All events · Kenya</span>
+          <h1>The <span className="gp-accent">lineup.</span></h1>
           <form action="/events" className="gp-filter-bar" aria-label="Search and filter events">
             <label className="gp-filter-q">
               <Search size={18} aria-hidden="true" />
