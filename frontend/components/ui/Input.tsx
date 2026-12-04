@@ -2,7 +2,7 @@ import { InputHTMLAttributes, SelectHTMLAttributes, forwardRef } from 'react';
 import clsx from 'clsx';
 
 export const inputClasses =
-  'h-12 w-full min-w-0 rounded-xl border border-line bg-white px-4 text-[15px] text-navy-900 placeholder:text-muted/70 shadow-soft transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 disabled:cursor-not-allowed disabled:bg-navy-900/5';
+  'h-12 w-full min-w-0 rounded-xl border-2 border-[#111116] bg-white px-4 text-[15px] text-navy-900 placeholder:text-muted/70 transition focus:shadow-[4px_4px_0_#e6002d] focus:outline-none disabled:cursor-not-allowed disabled:bg-navy-900/5';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...props }, ref) => <input ref={ref} className={clsx(inputClasses, className)} {...props} />,
@@ -26,5 +26,5 @@ export const Textarea = forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttrib
 Textarea.displayName = 'Textarea';
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={clsx('mb-2 block text-[13px] font-extrabold text-navy-800', className)} {...props} />;
+  return <label className={clsx('mb-2 block text-[12px] font-extrabold uppercase tracking-[0.06em] text-navy-900', className)} {...props} />;
 }

@@ -25,7 +25,7 @@ export default function MetricCard({
   };
 
   return (
-    <article className="group rounded-card border border-line bg-white p-5 shadow-soft transition duration-200 hover:-translate-y-0.5 hover:shadow-card sm:p-6">
+    <article className="group rounded-card border-[2.5px] border-[#111116] bg-white p-5 shadow-card transition duration-150 hover:-translate-x-px hover:-translate-y-px sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <p className="text-[12.5px] font-bold text-muted">{label}</p>

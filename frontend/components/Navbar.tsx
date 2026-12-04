@@ -38,7 +38,7 @@ export default function Navbar() {
     <header className={clsx('tf-header', scrolled && 'scrolled')}>
       <div className="container-page tf-header-inner">
         <Link href="/" className="tf-header-logo" aria-label="TicketFlow Kenya home">
-          <Logo className="h-full" />
+          <Logo theme="dark" className="h-full" />
         </Link>
 
         <form action="/events" className="gp-nav-search" role="search" aria-label="Search events">
