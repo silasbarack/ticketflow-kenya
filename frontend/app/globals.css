@@ -63,7 +63,7 @@ h1, h2, h3, .font-display { font-family: var(--tf-display); }
 .panel, .table-shell { background: #fff; border: 1px solid var(--tf-line); border-radius: var(--tf-radius); box-shadow: var(--tf-shadow); }
 .booking-heading { color: var(--tf-ink); border-bottom: 1px solid var(--tf-line); background: radial-gradient(60rem 18rem at 0% 0%, rgba(230,0,45,.08), transparent 60%), linear-gradient(180deg, #fff7f9, #fff); }
 .booking-heading .booking-subtitle { color: var(--tf-muted); }
-.snap-row { display: flex; overflow: auto; scrollbar-width: none; }
+.snap-row { display: flex; overflow: auto; scrollbar-width: none; min-width: 0; max-width: 100%; }
 .snap-row::-webkit-scrollbar { display: none; }
 .tnum { font-variant-numeric: tabular-nums; }
 .mobile-safe-area { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
@@ -951,4 +951,11 @@ h1, h2 { text-transform: uppercase; letter-spacing: -.015em; }
 @media (max-width: 480px) {
   .tf-header-logo { height: 32px; }
   .tf-header-inner { gap: 14px; }
+}
+/* the smallest phones (320–374px): logo, search, cart and menu must still fit on one line */
+@media (max-width: 374px) {
+  .tf-header-logo { height: 26px; }
+  .tf-header-inner { gap: 10px; }
+  .tf-header-right { gap: 6px; }
+  .tf-header-right .tf-icon-btn { width: 38px; height: 38px; }
 }

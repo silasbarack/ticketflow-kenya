@@ -159,7 +159,7 @@ function AlertsPanel({ aiAvailable }: { aiAvailable: boolean }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-3">
+        <div className="flex min-w-0 max-w-full flex-wrap gap-3">
           <FilterTabs value={status} onChange={setStatus} label="Alert status" options={[{ value: 'ACTIVE', label: 'Needs review' }, { value: 'RESOLVED', label: 'Resolved' }, { value: 'DISMISSED', label: 'Dismissed' }]} />
           <FilterTabs value={category} onChange={setCategory} label="Alert category" options={[{ value: '', label: 'All' }, { value: 'PAYMENT', label: 'Payments' }, { value: 'RISK', label: 'Fraud & risk' }, { value: 'VERIFICATION', label: 'Verification' }, { value: 'SUPPORT', label: 'Support' }]} />
         </div>
