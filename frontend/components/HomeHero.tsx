@@ -16,11 +16,11 @@ const QUICK_FILTERS = [
 ];
 
 /**
- * The "Poster Wall" home hero: a red poster panel with the headline and quick
- * filters, beside a phone that floats gently and shows a real, scannable QR code
- * for this site's events, in front of a photo from a live night show. Underneath,
- * the red ribbon scrolls Kenya's major towns (each links to its events) over faint
- * TicketFlow Kenya logos drifting the other way.
+ * The "Poster Wall" home hero: a photo from a live night show, darkened so the
+ * headline and quick filters read, with faint TicketFlow Kenya logos drifting across
+ * it and a phone that floats gently showing a real, scannable QR code for this
+ * site's events. Underneath, the red ribbon scrolls Kenya's major towns; each town
+ * links to its events.
  */
 export default function HomeHero() {
   return (
@@ -28,7 +28,20 @@ export default function HomeHero() {
       <section className="gp-hero-wrap">
         <div className="container-page">
           <div className="gp-hero">
-            <span className="gp-hero-watermark" aria-hidden="true">TicketFlow · TicketFlow · TicketFlow</span>
+            <div className="gp-hero-photo" aria-hidden="true">
+              <Image src="/hero-party.jpg" alt="" fill priority sizes="(max-width: 1320px) 100vw, 1240px" />
+            </div>
+            {/* Faint TicketFlow Kenya logos drifting slowly across the photo. */}
+            <div className="gp-hero-brand" aria-hidden="true">
+              {[0, 1].map((copy) => (
+                <span key={copy}>
+                  {Array.from({ length: 5 }, (_, index) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={index} src="/brand/ticketflow-logo-horizontal-light.png" alt="" draggable={false} />
+                  ))}
+                </span>
+              ))}
+            </div>
             <div className="gp-hero-copy">
               <span className="gp-sticker tf-rise">Now on sale</span>
               <h1 className="tf-rise" style={{ '--d': '80ms' } as React.CSSProperties}>
@@ -47,10 +60,6 @@ export default function HomeHero() {
             </div>
 
             <div className="gp-hero-visual tf-rise" style={{ '--d': '200ms' } as React.CSSProperties}>
-              <figure className="gp-live-photo">
-                <Image src="/hero-party.jpg" alt="A crowd under stage lights at a live night concert" fill sizes="(max-width: 860px) 230px, 300px" priority />
-                <figcaption><span aria-hidden="true" />Live tonight</figcaption>
-              </figure>
               <div className="tf-phone gp-phone" aria-hidden="true">
                 <div className="tf-phone-screen">
                   <span className="tf-phone-notch" />
@@ -72,17 +81,6 @@ export default function HomeHero() {
       </section>
 
       <nav className="tf-marquee gp-ribbon" aria-label="Events by town">
-        {/* Faint TicketFlow Kenya logos drifting the other way behind the town names. */}
-        <div className="gp-ribbon-brand" aria-hidden="true">
-          {[0, 1].map((copy) => (
-            <span key={copy}>
-              {Array.from({ length: 8 }, (_, index) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={index} src="/brand/ticketflow-logo-horizontal-light.png" alt="" draggable={false} />
-              ))}
-            </span>
-          ))}
-        </div>
         <div className="tf-marquee-track">
           {[0, 1].map((copy) => (
             <span key={copy} aria-hidden={copy === 1 ? true : undefined}>
