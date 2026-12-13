@@ -58,18 +58,18 @@ function AdminDashboardContent() {
         {metrics.map((metric) => <MetricCard key={metric.label} {...metric} loading={isLoading} />)}
       </section>
 
-      <section className="mt-8 grid gap-4 lg:grid-cols-[1fr_0.62fr]">
+      <section className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)]">
         <div className="rounded-card border border-line bg-white p-5 shadow-soft sm:p-6">
           <div className="flex items-center justify-between gap-4">
-            <div>
+            <div className="min-w-0">
               <p className="page-kicker">Operations</p>
-              <h2 className="section-title mt-2">Moderation and payment tools</h2>
+              <h2 className="section-title mt-2 break-words">Moderation and payment tools</h2>
             </div>
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-600/10">
               <ReceiptText className="h-5 w-5" aria-hidden="true" />
             </span>
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[
               { href: '/admin/events', label: 'Event approvals', detail: `${stats?.pendingEvents ?? 0} awaiting review`, icon: CheckCircle2 },
               { href: '/admin/organizers', label: 'Organizer verification', detail: 'Review company KYB applications', icon: ShieldCheck },
