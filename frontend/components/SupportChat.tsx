@@ -61,6 +61,24 @@ export default function SupportChat() {
   const signedIn = Boolean(user);
   const prefix = signedIn ? '/support/me' : '/support';
   const headers = !signedIn && accessToken ? { 'x-support-token': accessToken } : undefined;
+  // Where the site header really ends: at the top of a page the yellow strip sits above the
+  // sticky header, so --header-height alone would tuck the top of the panel under it.
+  const [chatTop, setChatTop] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const measure = () => {
+      const header = document.querySelector('.tf-header');
+      setChatTop(header ? Math.max(header.getBoundingClientRect().bottom, 0) + 8 : null);
+    };
+    measure();
+    window.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      window.removeEventListener('scroll', measure);
+      window.removeEventListener('resize', measure);
+    };
+  }, [open]);
 
   // Reset when the account changes; resume an anonymous chat in this tab.
   useEffect(() => {
@@ -166,7 +184,8 @@ export default function SupportChat() {
         <section
           id="support-chat"
           aria-label="TicketFlow support"
-          className="fixed inset-x-2 bottom-20 top-[calc(var(--header-height)+0.5rem)] z-40 flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-elevated sm:inset-x-auto sm:bottom-24 sm:right-6 sm:top-auto sm:max-h-[min(640px,calc(100dvh-var(--header-height)-8rem))] sm:w-[400px]"
+          style={chatTop === null ? undefined : ({ '--chat-top': `${chatTop}px` } as React.CSSProperties)}
+          className="fixed inset-x-2 bottom-20 top-[var(--chat-top,calc(var(--header-height)+0.5rem))] z-40 flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-elevated sm:inset-x-auto sm:bottom-24 sm:right-6 sm:top-auto sm:max-h-[min(640px,calc(100dvh-var(--chat-top,calc(var(--header-height)+0.5rem))-6rem))] sm:w-[400px]"
         >
           <header className="flex items-center justify-between gap-2 border-b-2 border-brand-600 bg-white px-4 py-2.5">
             <div className="flex min-w-0 items-center gap-3">
