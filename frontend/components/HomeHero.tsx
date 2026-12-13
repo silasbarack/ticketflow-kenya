@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 import Logo from '@/components/Logo';
@@ -17,8 +18,9 @@ const QUICK_FILTERS = [
 /**
  * The "Poster Wall" home hero: a red poster panel with the headline and quick
  * filters, beside a phone that floats gently and shows a real, scannable QR code
- * for this site's events. Underneath, the red ribbon scrolls Kenya's major towns;
- * each town links to its events.
+ * for this site's events, in front of a photo from a live night show. Underneath,
+ * the red ribbon scrolls Kenya's major towns (each links to its events) over faint
+ * TicketFlow Kenya logos drifting the other way.
  */
 export default function HomeHero() {
   return (
@@ -45,6 +47,10 @@ export default function HomeHero() {
             </div>
 
             <div className="gp-hero-visual tf-rise" style={{ '--d': '200ms' } as React.CSSProperties}>
+              <figure className="gp-live-photo">
+                <Image src="/hero-party.jpg" alt="A crowd under stage lights at a live night concert" fill sizes="(max-width: 860px) 230px, 300px" priority />
+                <figcaption><span aria-hidden="true" />Live tonight</figcaption>
+              </figure>
               <div className="tf-phone gp-phone" aria-hidden="true">
                 <div className="tf-phone-screen">
                   <span className="tf-phone-notch" />
@@ -66,6 +72,17 @@ export default function HomeHero() {
       </section>
 
       <nav className="tf-marquee gp-ribbon" aria-label="Events by town">
+        {/* Faint TicketFlow Kenya logos drifting the other way behind the town names. */}
+        <div className="gp-ribbon-brand" aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <span key={copy}>
+              {Array.from({ length: 8 }, (_, index) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={index} src="/brand/ticketflow-logo-horizontal-light.png" alt="" draggable={false} />
+              ))}
+            </span>
+          ))}
+        </div>
         <div className="tf-marquee-track">
           {[0, 1].map((copy) => (
             <span key={copy} aria-hidden={copy === 1 ? true : undefined}>
