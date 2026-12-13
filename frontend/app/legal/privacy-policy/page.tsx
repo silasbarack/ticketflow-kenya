@@ -4,7 +4,7 @@ export const metadata = { title: 'Privacy Policy | TicketFlow Kenya' };
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalLayout title="Privacy Policy" effectiveDate="13 December 2026">
+    <LegalLayout title="Privacy Policy" effectiveDate="13 January 2027" lastUpdated="13 December 2026">
       <p>
         <strong>TicketFlow Kenya</strong> (hereinafter “<strong>TicketFlow Kenya</strong>”,
         “<strong>we</strong>”, “<strong>us</strong>” or “<strong>our</strong>”) is committed to

@@ -22,6 +22,7 @@
     "seed": "ts-node prisma/seed.ts",
     "seed:tax": "ts-node prisma/seed-tax.ts",
     "create-admin": "ts-node prisma/create-admin.ts",
+    "send-policy-notice": "ts-node prisma/send-policy-notice.ts",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:unit": "jest --testPathPattern=test/tax/(?!integration)",

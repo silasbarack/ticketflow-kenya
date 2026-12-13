@@ -17,10 +17,13 @@ const POLICIES = [
 export default function LegalLayout({
   title,
   effectiveDate,
+  lastUpdated,
   children,
 }: {
   title: string;
   effectiveDate: string;
+  /** When the text was last revised, if that differs from when it takes effect. */
+  lastUpdated?: string;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -48,7 +51,9 @@ export default function LegalLayout({
 
         <article className="border-t-4 border-brand-600 bg-white px-2 py-6 sm:px-8">
           <h1 className="text-3xl font-bold text-gray-900">{title}</h1>
-          <p className="mt-2 text-sm text-gray-400">Effective date: {effectiveDate}</p>
+          <p className="mt-2 text-sm text-gray-400">
+            {lastUpdated ? <>Last updated: {lastUpdated} · </> : null}Effective date: {effectiveDate}
+          </p>
           <div className="prose-legal mt-8 space-y-6 text-sm leading-6 text-gray-700 sm:text-base">{children}</div>
         </article>
       </div>

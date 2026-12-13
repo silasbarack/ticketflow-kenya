@@ -4,7 +4,7 @@ export const metadata = { title: 'Cookie Policy | TicketFlow Kenya' };
 
 export default function CookiePolicyPage() {
   return (
-    <LegalLayout title="Cookie Policy" effectiveDate="13 December 2026">
+    <LegalLayout title="Cookie Policy" effectiveDate="13 January 2027" lastUpdated="13 December 2026">
       <p>
         This Cookie Policy (hereinafter the “<strong>Policy</strong>”) constitutes the formal
         statement which explains what cookies and similar technologies are, which of them TicketFlow
