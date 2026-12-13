@@ -857,8 +857,22 @@ h1, h2 { text-transform: uppercase; letter-spacing: -.015em; }
 
 /* hero: red poster panel */
 .gp-hero-wrap { padding-top: 30px; }
-.gp-hero { background: var(--tf-red); border: 3px solid var(--pw-ink); border-radius: 0; box-shadow: var(--pw-hard-lg); }
-.gp-hero-watermark { position: absolute; left: -10px; bottom: -14px; z-index: -1; font-family: var(--tf-display); font-weight: 800; font-size: 150px; line-height: 1; text-transform: uppercase; white-space: nowrap; color: rgba(255,255,255,.07); pointer-events: none; }
+.gp-hero { background: var(--pw-ink); border: 3px solid var(--pw-ink); border-radius: 0; box-shadow: var(--pw-hard-lg); }
+.gp-hero-photo { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.gp-hero-photo img { object-fit: cover; object-position: 50% 40%; animation: gp-hero-zoom 26s ease-in-out infinite alternate; }
+.gp-hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,10,18,.9) 0%, rgba(12,10,18,.66) 48%, rgba(12,10,18,.3) 100%), linear-gradient(0deg, rgba(230,0,45,.38) 0%, rgba(230,0,45,0) 45%); }
+@keyframes gp-hero-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+.gp-hero-brand { position: absolute; left: 0; bottom: 22px; z-index: -1; display: flex; width: max-content; pointer-events: none; animation: gp-hero-drift 80s linear infinite; }
+.gp-hero-brand span { display: flex; align-items: center; gap: 120px; padding-right: 120px; }
+.gp-hero-brand img { height: 92px; width: auto; filter: brightness(0) invert(1); opacity: .1; }
+@keyframes gp-hero-drift { to { transform: translateX(-50%); } }
+@media (max-width: 860px) {
+  .gp-hero-photo::after { background: linear-gradient(180deg, rgba(12,10,18,.86) 0%, rgba(12,10,18,.7) 55%, rgba(12,10,18,.45) 100%), linear-gradient(0deg, rgba(230,0,45,.38) 0%, rgba(230,0,45,0) 35%); }
+  .gp-hero-brand img { height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gp-hero-photo img, .gp-hero-brand { animation: none; }
+}
 .gp-hero h1 { font-size: clamp(56px, 7.6vw, 112px); line-height: .88; text-shadow: 5px 5px 0 var(--pw-ink); }
 .gp-hero-pop { color: var(--pw-sun); }
 .gp-hero-lead { color: #fff; font-weight: 500; }
