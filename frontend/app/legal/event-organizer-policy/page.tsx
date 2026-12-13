@@ -4,7 +4,7 @@ export const metadata = { title: 'Event Organizer Policy | TicketFlow Kenya' };
 
 export default function EventOrganizerPolicyPage() {
   return (
-    <LegalLayout title="Event Organizer Policy" effectiveDate="13 December 2026">
+    <LegalLayout title="Event Organizer Policy" effectiveDate="13 January 2027" lastUpdated="13 December 2026">
       <p>
         This Event Organizer Policy (hereinafter the “<strong>Policy</strong>”) constitutes the
         formal statement of the obligations which apply to any person who registers on TicketFlow

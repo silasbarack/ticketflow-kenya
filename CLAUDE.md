@@ -31,6 +31,7 @@ npx prisma generate      # regenerate client after schema changes
 npx prisma migrate dev   # create/apply a migration
 npm run seed             # ts-node prisma/seed.ts (accounts + 5 events)
 npm run create-admin -- --email <email> [--first-name X --last-name Y]   # create or promote an admin
+npm run send-policy-notice -- [--preview f.html] [--to <email>] [--send]   # email users the policy-change notice (dry run by default)
 npm run prisma:studio    # browse the DB
 ```
 

@@ -4,7 +4,7 @@ export const metadata = { title: 'Ticket Purchase Policy | TicketFlow Kenya' };
 
 export default function TicketPurchasePolicyPage() {
   return (
-    <LegalLayout title="Ticket Purchase Policy" effectiveDate="13 December 2026">
+    <LegalLayout title="Ticket Purchase Policy" effectiveDate="13 January 2027" lastUpdated="13 December 2026">
       <p>
         This Ticket Purchase Policy (hereinafter the “<strong>Policy</strong>”) constitutes the
         formal statement of the manner in which Tickets are purchased on TicketFlow Kenya, of the

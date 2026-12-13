@@ -4,7 +4,7 @@ export const metadata = { title: 'Terms and Conditions | TicketFlow Kenya' };
 
 export default function TermsPage() {
   return (
-    <LegalLayout title="Terms and Conditions" effectiveDate="13 December 2026">
+    <LegalLayout title="Terms and Conditions" effectiveDate="13 January 2027" lastUpdated="13 December 2026">
       <p>
         These Terms and Conditions (hereinafter the “<strong>Terms</strong>”) constitute a legally
         binding agreement which governs access to, and use of, the TicketFlow Kenya website and

@@ -4,7 +4,7 @@ export const metadata = { title: 'Payment Policy | TicketFlow Kenya' };
 
 export default function PaymentPolicyPage() {
   return (
-    <LegalLayout title="Payment Policy" effectiveDate="13 December 2026">
+    <LegalLayout title="Payment Policy" effectiveDate="13 January 2027" lastUpdated="13 December 2026">
       <p>
         This Payment Policy (hereinafter the “<strong>Policy</strong>”) constitutes the formal
         statement which governs the processing of payments on the TicketFlow Kenya platform

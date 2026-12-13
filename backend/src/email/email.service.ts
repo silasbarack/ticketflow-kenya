@@ -31,7 +31,35 @@ export interface NotificationEmailPayload {
   cta?: { label: string; url: string };
 }
 
-interface OutgoingAttachment {
+export interface PolicyUpdateEmailPayload {
+  to: string;
+  firstName: string;
+  /** Date the revised policies take effect, written out, e.g. "13 January 2027". */
+  effectiveDate: string;
+  /** Date of the notice itself, written out. */
+  noticeDate: string;
+  /** Public site origin the policy links point at, without a trailing slash. */
+  siteUrl: string;
+}
+
+export const POLICY_LINKS: ReadonlyArray<{ label: string; path: string }> = [
+  { label: 'Terms and Conditions', path: '/legal/terms-and-conditions' },
+  { label: 'Privacy Policy', path: '/legal/privacy-policy' },
+  { label: 'Payment Policy', path: '/legal/payment-policy' },
+  { label: 'Ticket Purchase Policy', path: '/legal/ticket-purchase-policy' },
+  { label: 'Event Organizer Policy', path: '/legal/event-organizer-policy' },
+  { label: 'Cookie Policy', path: '/legal/cookie-policy' },
+];
+
+const POLICY_CHANGES = [
+  'The Policies have been restated in formal language; save as set out below, your principal rights and obligations thereunder remain unchanged.',
+  'The service fee of nine per cent (9%) is payable by the buyer in addition to the ticket price, whereas the Event Organizer receives the full ticket price.',
+  'An M-Pesa prompt that is not answered is recorded as “Expired”, which is distinct from a payment that has failed (for example, by reason of an incorrect PIN or insufficient funds).',
+  'Safaricom’s confirmation of a payment may be received either by callback or by way of a status enquiry.',
+  'Notwithstanding that a prompt has expired, a payment which Safaricom subsequently confirms shall be honoured and the corresponding tickets issued.',
+];
+
+export interface OutgoingAttachment {
   filename: string;
   content: Buffer;
   contentType: string;
@@ -39,7 +67,7 @@ interface OutgoingAttachment {
   contentId?: string;
 }
 
-interface OutgoingEmail {
+export interface OutgoingEmail {
   to: string;
   subject: string;
   html: string;
@@ -344,6 +372,87 @@ export class EmailService {
       this.logger.error(`Failed to send password reset code email: ${error?.message}`);
       return false;
     }
+  }
+
+  /**
+   * Builds the advance notice of revised policies. Kept separate from sending
+   * so the exact message can be previewed before a bulk run.
+   */
+  buildPolicyUpdateEmail(payload: PolicyUpdateEmailPayload): OutgoingEmail {
+    const firstName = payload.firstName?.trim() || 'Customer';
+    const effective = escapeHtml(payload.effectiveDate);
+    const noticeDate = escapeHtml(payload.noticeDate);
+    const site = payload.siteUrl.replace(/\/+$/, '');
+    const para = (html: string) => `<p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#c4c7cc">${html}</p>`;
+
+    const changes = POLICY_CHANGES
+      .map((c) => `<tr><td valign="top" style="padding:7px 10px 7px 0;color:#ff2a52;font-size:14px;font-weight:900">&bull;</td><td style="padding:7px 0;font-size:13px;line-height:1.65;color:#e4e6ea">${escapeHtml(c)}</td></tr>`)
+      .join('');
+    const links = POLICY_LINKS
+      .map((p) => `<tr><td style="padding:9px 14px;border-top:1px solid #2a2c31"><a href="${escapeHtml(site + p.path)}" style="color:#ffffff;font-size:13px;font-weight:700;text-decoration:none">${escapeHtml(p.label)} <span style="color:#ff2a52">&rarr;</span></a></td></tr>`)
+      .join('');
+
+    const body = `
+      ${para(`We write to inform you that we have revised our Terms and Conditions, Privacy Policy, Payment Policy, Ticket Purchase Policy, Event Organizer Policy and Cookie Policy (hereinafter, the &ldquo;Policies&rdquo;).`)}
+      <div style="margin:4px 0 18px;padding:18px;border:1px solid #3a1a22;border-radius:14px;background:#1a0a0e;text-align:center">
+        <div style="font-size:10px;font-weight:800;letter-spacing:2px;color:#a3a7ae;text-transform:uppercase">The revised Policies take effect on</div>
+        <div style="margin-top:8px;font-size:26px;font-weight:900;color:#ffffff">${effective}</div>
+        <div style="margin-top:4px;font-size:12px;color:#a3a7ae">one month from the date of this notice (${noticeDate})</div>
+      </div>
+      <div style="margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#ff2a52;text-transform:uppercase">Principal changes</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px">${changes}</table>
+      ${para(`Until ${effective}, the Policies currently in force shall continue to govern your use of TicketFlow Kenya. Notwithstanding the foregoing, you may review the revised Policies at any time by way of the links below.`)}
+      ${para(`Should you continue to use TicketFlow Kenya on or after ${effective}, you shall be deemed to have accepted the revised Policies. In the event that you do not agree therewith, you may, prior to that date, request the closure of your account by writing to <a href="mailto:support@ticketflow.co.ke" style="color:#ff2a52;text-decoration:none">support@ticketflow.co.ke</a>. Any ticket already purchased shall remain valid, without prejudice to the terms on which it was sold.`)}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border:1px solid #2a2c31;border-radius:12px;overflow:hidden">
+        <tr><td style="padding:11px 14px;background:#1a0a0e;color:#ff2a52;font-size:11px;font-weight:800;letter-spacing:1px">READ THE REVISED POLICIES</td></tr>
+        ${links}
+      </table>
+      <p style="margin:0;font-size:12px;line-height:1.7;color:#8b8f96">This is a service notice concerning your TicketFlow Kenya account. It is sent to every registered user and is not a marketing message; accordingly, it is sent irrespective of your marketing preferences.</p>
+    `;
+
+    const html = emailFrame(
+      this.getLogoSrc(),
+      'Our policies are changing',
+      `Dear ${escapeHtml(firstName)}, please take note of the following revisions to the terms on which TicketFlow Kenya is provided to you.`,
+      body,
+    );
+
+    const text = [
+      `Dear ${firstName},`,
+      '',
+      'We write to inform you that we have revised our Terms and Conditions, Privacy Policy, Payment Policy, Ticket Purchase Policy, Event Organizer Policy and Cookie Policy (hereinafter, the "Policies").',
+      '',
+      `The revised Policies take effect on ${payload.effectiveDate}, one month from the date of this notice (${payload.noticeDate}).`,
+      '',
+      'Principal changes:',
+      ...POLICY_CHANGES.map((c) => `- ${c}`),
+      '',
+      `Until ${payload.effectiveDate}, the Policies currently in force shall continue to govern your use of TicketFlow Kenya. Notwithstanding the foregoing, you may review the revised Policies at any time:`,
+      ...POLICY_LINKS.map((p) => `${p.label}: ${site}${p.path}`),
+      '',
+      `Should you continue to use TicketFlow Kenya on or after ${payload.effectiveDate}, you shall be deemed to have accepted the revised Policies. In the event that you do not agree therewith, you may, prior to that date, request the closure of your account by writing to support@ticketflow.co.ke.`,
+      '',
+      'This is a service notice concerning your TicketFlow Kenya account, not a marketing message.',
+      'TicketFlow Kenya · support@ticketflow.co.ke',
+    ].join('\n');
+
+    return {
+      to: payload.to,
+      subject: `Notice of revised TicketFlow Kenya policies, effective ${payload.effectiveDate}`,
+      html,
+      text,
+      attachments: this.logoAttachment(),
+    };
+  }
+
+  /** Sends the policy notice. Throws on delivery failure so a bulk run can record it. */
+  async sendPolicyUpdateEmail(payload: PolicyUpdateEmailPayload): Promise<boolean> {
+    if (!this.isConfigured()) {
+      this.logger.warn('Email not configured — policy update notice not sent');
+      return false;
+    }
+    await this.deliver(this.buildPolicyUpdateEmail(payload));
+    return true;
   }
 
   /**
