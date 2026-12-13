@@ -4,187 +4,197 @@ export const metadata = { title: 'Event Organizer Policy | TicketFlow Kenya' };
 
 export default function EventOrganizerPolicyPage() {
   return (
-    <LegalLayout title="Event Organizer Policy" effectiveDate="29 June 2026">
+    <LegalLayout title="Event Organizer Policy" effectiveDate="13 December 2026">
       <p>
-        This Event Organizer Policy (the &quot;<strong>Policy</strong>&quot;) is the formal,
-        institutional statement of the obligations applicable to anyone who registers on
-        TicketFlow Kenya with an Organizer Account to create, publish, and sell Tickets to Events.
-        It forms an integral part of our{' '}
+        This Event Organizer Policy (hereinafter the “<strong>Policy</strong>”) constitutes the
+        formal statement of the obligations which apply to any person who registers on TicketFlow
+        Kenya with an Organizer Account in order to create and publish Events and to sell Tickets
+        thereto. This Policy forms an integral part of our{' '}
         <a href="/legal/terms-and-conditions">Terms and Conditions</a>. By submitting an Event for
-        approval, you agree to this Policy in addition to our general Terms.
+        approval, you agree to be bound by this Policy in addition to, and without prejudice to, our
+        general Terms.
       </p>
 
       <h2>1. Definitions</h2>
       <ul>
         <li>
-          <strong>&quot;Organizer&quot;</strong> means a User who registers an Organizer Account to
-          create, manage, and publish Events.
+          <strong>“Organizer”</strong> means a User who registers an Organizer Account in order to
+          create, manage and publish Events.
         </li>
         <li>
-          <strong>&quot;Event&quot;</strong> means any gathering, performance, conference, or other
-          occasion listed for ticket sale by an Organizer.
+          <strong>“Event”</strong> means any gathering, performance, conference or other occasion
+          which is listed for ticket sale by an Organizer.
         </li>
         <li>
-          <strong>&quot;Ticket Type&quot;</strong> means a category of Ticket for an Event, such
-          as Regular, VIP, VVIP, Student, or Early Bird, each with its own price and quantity.
+          <strong>“Ticket Type”</strong> means a category of Ticket for an Event, such as Regular,
+          VIP, VVIP, Student or Early Bird, each having its own price and quantity.
         </li>
         <li>
-          <strong>&quot;Attendee&quot;</strong> means a Customer who holds a valid Ticket to an
-          Event.
+          <strong>“Attendee”</strong> means a Customer who holds a valid Ticket to an Event.
         </li>
         <li>
-          <strong>&quot;Check-in&quot;</strong> means the act of scanning or manually validating a
-          Ticket at an Event&apos;s point of entry.
+          <strong>“Check-in”</strong> means the act of scanning or manually validating a Ticket at the
+          point of entry to an Event.
         </li>
         <li>
-          <strong>&quot;Platform Commission&quot;</strong> means the percentage of the ticket price
-          retained by TicketFlow Kenya on each successfully paid Ticket.
+          <strong>“Platform Service Fee”</strong> (which is also referred to as the “<strong>Platform
+          Commission</strong>”) means the fee which TicketFlow Kenya charges on each successfully
+          paid Ticket, calculated as a percentage of the ticket price and payable by the Customer
+          in addition thereto.
         </li>
         <li>
-          <strong>&quot;Organizer Earning&quot;</strong> means the ticket price less the applicable
-          Platform Commission.
+          <strong>“Organizer Earning”</strong> means the full ticket price which the Organizer sets
+          for a Ticket, the Platform Service Fee being borne by the Customer.
         </li>
       </ul>
 
-      <h2>2. Becoming an Organizer</h2>
+      <h2>2. Registration as an Organizer</h2>
       <p>
-        You register as an Organizer by selecting the Organizer role at sign-up and providing a
-        company or brand name. We may request additional verification information before
-        approving your first Event or before enabling payouts, including a valid phone number,
-        identification, or business registration details. We reserve the right to decline or
-        revoke Organizer status at our reasonable discretion, including where verification
-        information cannot be confirmed.
+        You may register as an Organizer by selecting the Organizer role at sign-up and providing a
+        company or brand name. We may request additional verification information prior to approving
+        your first Event or prior to enabling payouts, including a valid telephone number,
+        identification or business registration details. We reserve the right, at our reasonable
+        discretion, to decline or revoke Organizer status, including in circumstances where
+        verification information cannot be confirmed.
       </p>
 
-      <h2>3. Event lifecycle</h2>
-      <p>Every Event you create moves through the following defined statuses:</p>
+      <h2>3. The Event Lifecycle</h2>
+      <p>Every Event which you create progresses through the following defined statuses:</p>
       <ul>
-        <li><strong>Draft</strong> — visible only to you, fully editable, not yet submitted.</li>
-        <li><strong>Pending Approval</strong> — submitted for review by a TicketFlow Kenya Administrator.</li>
-        <li><strong>Published</strong> — approved and visible to Customers; Tickets can be sold.</li>
-        <li><strong>Rejected</strong> — not approved, with a reason provided; you may edit and resubmit.</li>
-        <li><strong>Cancelled</strong> — withdrawn by you or suspended by an Administrator; no further sales.</li>
-        <li><strong>Completed</strong> — the Event date has passed.</li>
+        <li><strong>Draft</strong>: visible to you alone, fully editable, and not yet submitted.</li>
+        <li><strong>Pending Approval</strong>: submitted for review by a TicketFlow Kenya Administrator.</li>
+        <li><strong>Published</strong>: approved and visible to Customers, whereupon Tickets may be sold.</li>
+        <li><strong>Rejected</strong>: not approved, a reason having been provided, whereupon you may edit and resubmit the Event.</li>
+        <li><strong>Cancelled</strong>: withdrawn by you or suspended by an Administrator, whereafter no further sales may be made.</li>
+        <li><strong>Completed</strong>: the date of the Event has passed.</li>
       </ul>
       <p>
-        Editing a <strong>Published</strong> Event&apos;s core details returns it to{' '}
-        <strong>Pending Approval</strong> so changes can be reviewed before they go live again.
+        Where the core details of a <strong>Published</strong> Event are edited, the Event shall
+        revert to <strong>Pending Approval</strong> so that such changes may be reviewed before they
+        are made public again.
       </p>
 
-      <h2>4. Approval review</h2>
+      <h2>4. Approval Review</h2>
       <p>
-        We review submitted Events for, among other things: accuracy of information, prohibited
-        or unlawful content, misleading pricing, safety concerns, and impersonation. Approval is
-        granted at our reasonable discretion and is <strong>not</strong> a guarantee or
-        endorsement of the Event. We aim to review submissions promptly but do not guarantee a
-        specific turnaround time.
+        We review submitted Events having regard to, among other matters, the accuracy of the
+        information provided, prohibited or unlawful content, misleading pricing, safety concerns
+        and impersonation. Approval is granted at our reasonable discretion and shall{' '}
+        <strong>not</strong> be construed as a guarantee or endorsement of the Event. Whereas we
+        endeavour to review submissions promptly, we do not guarantee any particular turnaround
+        time.
       </p>
 
-      <h2>5. Accuracy of your listing</h2>
-      <p>You are responsible for ensuring that your Event listing is accurate and not misleading, including:</p>
+      <h2>5. Accuracy of Your Listing</h2>
+      <p>You shall be responsible for ensuring that your Event listing is accurate and not misleading, including in respect of:</p>
       <ul>
-        <li>Correct date, time, venue, and address.</li>
-        <li>An accurate description of what Attendees will receive.</li>
-        <li>Honest Ticket Type names, inclusions, and quantities available.</li>
-        <li>A poster image you own or have the legal right to use.</li>
+        <li>the correct date, time, venue and address;</li>
+        <li>an accurate description of that which Attendees will receive;</li>
+        <li>honest Ticket Type names, inclusions and quantities available; and</li>
+        <li>a poster image which you own or which you have the legal right to use.</li>
       </ul>
 
-      <h2>6. Ticket Types and pricing</h2>
+      <h2>6. Ticket Types and Pricing</h2>
       <p>
-        You may create multiple Ticket Types per Event (for example, Regular, VIP, VVIP, Student,
-        Early Bird), each with its own price and quantity. Once a Ticket Type has any completed
-        sales, its quantity cannot be reduced below the number already sold, and it cannot be
-        deleted — this protects Customers who have already purchased that Ticket Type. You may
-        still add new Ticket Types or adjust quantities upward at any time before the Event.
+        You may create multiple Ticket Types for each Event (for example, Regular, VIP, VVIP,
+        Student and Early Bird), each having its own price and quantity. Once any sale of a Ticket
+        Type has been completed, its quantity may not be reduced below the number already sold, nor
+        may it be deleted, in order that Customers who have already purchased that Ticket Type are
+        protected. Notwithstanding the foregoing, you may at any time prior to the Event add new
+        Ticket Types or increase the quantities available.
       </p>
 
-      <h2>7. Your responsibilities as the seller of record</h2>
-      <p>Unless we agree otherwise in writing, you, the Organizer, are solely responsible for:</p>
+      <h2>7. Your Responsibilities as Seller of Record</h2>
+      <p>Save as otherwise agreed in writing, you, the Organizer, shall be solely responsible for:</p>
       <ul>
         <li>
-          Actually holding the Event as advertised, or promptly notifying TicketFlow Kenya and
-          your Attendees of any change, postponement, or cancellation.
+          holding the Event as advertised or, failing that, promptly notifying TicketFlow Kenya and
+          your Attendees of any change, postponement or cancellation;
         </li>
         <li>
-          Complying with all applicable Kenyan laws, licences, and permits required to host your
-          Event, including venue permits, county licences, copyright and performance licences, and
-          security and safety requirements.
+          complying with all applicable Kenyan laws, licences and permits required for the hosting
+          of your Event, including venue permits, county licences, copyright and performance
+          licences, and security and safety requirements;
         </li>
-        <li>The safety, conduct, and overall experience of Attendees at your Event.</li>
-        <li>Honouring the Ticket Types and inclusions you advertised.</li>
-        <li>Responding to Attendee queries about your Event in a timely manner.</li>
+        <li>the safety, conduct and overall experience of Attendees at your Event;</li>
+        <li>honouring the Ticket Types and inclusions which you advertised; and</li>
+        <li>responding to Attendee enquiries concerning your Event in a timely manner.</li>
       </ul>
 
-      <h2>8. Platform Commission and earnings</h2>
+      <h2>8. Platform Service Fee and Earnings</h2>
       <p>
-        TicketFlow Kenya charges a Platform Service Fee of <strong>nine per cent (9%) of the
-        ticket price by default</strong> on each successfully paid Ticket, added at checkout and
-        paid by the buyer. Your Organizer Earning per Ticket is the full ticket price you set. Commission rates and any future
-        changes will be shown in your Organizer dashboard before they apply to new sales. See our{' '}
-        <a href="/legal/payment-policy">Payment Policy</a> for how this is calculated and paid out.
+        TicketFlow Kenya charges a Platform Service Fee which, unless otherwise notified, amounts to{' '}
+        <strong>nine per cent (9%) of the ticket price</strong> on each successfully paid Ticket;
+        such fee is added at checkout and paid by the Customer. Your Organizer Earning in respect of
+        each Ticket is accordingly the full ticket price which you set. The applicable rate, together
+        with any future change thereto, shall be displayed in your Organizer dashboard before it
+        applies to new sales. The manner in which the fee is calculated and earnings are paid out is
+        set out in our <a href="/legal/payment-policy">Payment Policy</a>.
       </p>
 
-      <h2>9. Cancelling or postponing your Event</h2>
+      <h2>9. Cancellation or Postponement of Your Event</h2>
       <p>
-        If you need to cancel your Event, use the &quot;Cancel Event&quot; action in your
-        Organizer dashboard as soon as possible. Cancelling stops further sales. Where Tickets have
-        already been sold to a cancelled Event, affected Customers are entitled to a refund as
-        described in our <a href="/legal/ticket-purchase-policy">Ticket Purchase Policy</a>. If
-        your Event is postponed to a new confirmed date, existing Tickets normally remain valid
-        for the new date unless you state otherwise and we communicate this clearly to Ticket
+        Should you need to cancel your Event, you shall do so as soon as possible by means of the
+        “Cancel Event” action in your Organizer dashboard, whereupon further sales shall cease. Where
+        Tickets have already been sold for a cancelled Event, the affected Customers shall be
+        entitled to a refund as described in our{' '}
+        <a href="/legal/ticket-purchase-policy">Ticket Purchase Policy</a>. In the event that your
+        Event is postponed to a new confirmed date, existing Tickets shall ordinarily remain valid
+        for that date, unless you state otherwise and we communicate the same clearly to Ticket
         holders.
       </p>
 
-      <h2>10. Check-in and ticket scanning</h2>
+      <h2>10. Check-in and Ticket Scanning</h2>
       <p>
-        You and anyone you authorise under your Organizer Account may scan or manually validate
-        Tickets at the gate using the Platform&apos;s scanner tools. Each Ticket can only be
-        Checked-in once; the Platform automatically rejects a second Check-in attempt and records
-        who performed each Check-in for audit purposes. You are responsible for the conduct of
-        anyone you allow to use your scanning credentials.
+        You, and any person whom you authorise under your Organizer Account, may scan or manually
+        validate Tickets at the gate by means of the Platform’s scanner tools. Each Ticket may be
+        Checked-in once only; the Platform automatically rejects any second attempt at Check-in and
+        records the person who performed each Check-in for audit purposes. You shall be responsible
+        for the conduct of any person whom you permit to use your scanning credentials.
       </p>
 
-      <h2>11. Attendee data</h2>
+      <h2>11. Attendee Data</h2>
       <p>
-        You may view and export the Attendee list (name, email, phone, Ticket Type, Check-in
-        status) for Events you created, in order to manage entry and provide customer service.
-        This data must only be used for purposes related to that Event — it may{' '}
-        <strong>not</strong> be sold, rented, or used for unrelated marketing without the
-        Attendee&apos;s consent, and must be handled in line with the Data Protection Act, 2019.
+        You may view and export the Attendee list (comprising name, email address, telephone number,
+        Ticket Type and Check-in status) for Events which you created, for the purposes of managing
+        entry and providing customer service. Such data shall be used solely for purposes relating to
+        the Event concerned and shall <strong>not</strong> be sold, rented or used for unrelated
+        marketing without the Attendee’s consent; furthermore, it shall be handled in accordance with
+        the Data Protection Act, 2019.
       </p>
 
       <h2>12. Suspension of Events or Accounts</h2>
       <p>
-        We may suspend a Published Event or your Organizer Account where we reasonably suspect
-        fraud, a safety issue, a breach of this Policy, or non-compliance with the law. Where
-        possible, we will explain the reason and give you a reasonable opportunity to respond
+        We may suspend a Published Event or your Organizer Account where we reasonably suspect fraud,
+        a safety issue, a breach of this Policy or a failure to comply with the law. Where possible,
+        we shall explain the reason therefor and afford you a reasonable opportunity to respond
         before any suspension becomes permanent.
       </p>
 
       <h2>13. Indemnity</h2>
       <p>
-        You agree to indemnify, defend, and hold harmless TicketFlow Kenya from and against any
-        claims, losses, liabilities, or damages, including reasonable legal fees, arising from
-        your Event, your conduct as an Organizer, or your breach of this Policy or applicable law.
+        You shall indemnify, defend and hold harmless TicketFlow Kenya from and against any and all
+        claims, losses, liabilities and damages, including reasonable legal fees, howsoever arising
+        from your Event, your conduct as an Organizer, or your breach of this Policy or of applicable
+        law.
       </p>
 
-      <h2>14. Relationship of the parties</h2>
+      <h2>14. Relationship of the Parties</h2>
       <p>
-        Nothing in this Policy creates a partnership, joint venture, agency, or employment
-        relationship between you and TicketFlow Kenya. You act as an independent Organizer at all
-        times.
+        Nothing in this Policy shall be construed as creating a partnership, joint venture, agency or
+        employment relationship between you and TicketFlow Kenya. You shall at all times act as an
+        independent Organizer.
       </p>
 
-      <h2>15. Changes to this Policy</h2>
+      <h2>15. Amendments to this Policy</h2>
       <p>
-        We may update this Policy from time to time. Continued use of your Organizer Account after
-        an update constitutes acceptance of the revised Policy.
+        We may amend this Policy from time to time. Your continued use of your Organizer Account
+        following any amendment shall constitute your acceptance of the revised Policy.
       </p>
 
-      <h2>16. Contact us</h2>
+      <h2>16. Contact</h2>
       <p>
-        For Organizer support, including verification, payouts, or approval questions, contact{' '}
-        <strong>organizers@ticketflow.co.ke</strong>.
+        For Organizer support, including matters of verification, payouts or approval, you may
+        contact <strong>organizers@ticketflow.co.ke</strong>.
       </p>
     </LegalLayout>
   );

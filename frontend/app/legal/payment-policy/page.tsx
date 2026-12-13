@@ -4,202 +4,226 @@ export const metadata = { title: 'Payment Policy | TicketFlow Kenya' };
 
 export default function PaymentPolicyPage() {
   return (
-    <LegalLayout title="Payment Policy" effectiveDate="29 June 2026">
+    <LegalLayout title="Payment Policy" effectiveDate="13 December 2026">
       <p>
-        This Payment Policy (the &quot;<strong>Policy</strong>&quot;) is the formal, institutional
-        statement governing how payments are processed on the TicketFlow Kenya platform (the
-        &quot;<strong>Platform</strong>&quot;), including M-Pesa payments, how Platform Commission
-        is calculated, and what happens when a payment succeeds, fails, or is disputed. It forms
-        an integral part of our <a href="/legal/terms-and-conditions">Terms and Conditions</a> and
-        should be read together with them.
+        This Payment Policy (hereinafter the “<strong>Policy</strong>”) constitutes the formal
+        statement which governs the processing of payments on the TicketFlow Kenya platform
+        (hereinafter the “<strong>Platform</strong>”), including payments made by M-Pesa, the
+        calculation of the Platform Service Fee, and the consequences which follow where a payment
+        succeeds, fails or is disputed. This Policy forms an integral part of our{' '}
+        <a href="/legal/terms-and-conditions">Terms and Conditions</a> and shall be read together
+        therewith.
       </p>
 
       <h2>1. Definitions</h2>
       <ul>
         <li>
-          <strong>&quot;Order&quot;</strong> means a Customer&apos;s request to purchase one or
-          more Tickets, together with its associated payment record.
+          <strong>“Order”</strong> means a request by a Customer to purchase one or more Tickets,
+          together with its associated payment record.
         </li>
         <li>
-          <strong>&quot;Payment&quot;</strong> means the monetary transaction associated with an
-          Order, initiated via a supported payment method.
+          <strong>“Payment”</strong> means the monetary transaction associated with an Order, which
+          is initiated by means of a supported payment method.
         </li>
         <li>
-          <strong>&quot;M-Pesa STK Push&quot;</strong> (also known as &quot;Lipa na M-Pesa
-          Online&quot;) means Safaricom&apos;s mobile money checkout mechanism, accessed through
-          the Daraja application programming interface.
+          <strong>“M-Pesa STK Push”</strong> (also known as “Lipa na M-Pesa Online”) means the mobile
+          money checkout mechanism of Safaricom, which is accessed through the Daraja application
+          programming interface.
         </li>
         <li>
-          <strong>&quot;Daraja&quot;</strong> means Safaricom&apos;s official API platform used to
-          initiate and confirm M-Pesa payments.
+          <strong>“Daraja”</strong> means the official application programming interface platform of
+          Safaricom, by which M-Pesa payments are initiated and confirmed.
         </li>
         <li>
-          <strong>&quot;Platform Commission&quot;</strong> means the percentage of the ticket price
-          retained by TicketFlow Kenya on each successfully paid Ticket.
+          <strong>“Platform Service Fee”</strong> (which is also referred to as the “<strong>Platform
+          Commission</strong>”) means the fee which TicketFlow Kenya charges on each successfully
+          paid Ticket, calculated as a percentage of the ticket price and payable by the Customer
+          in addition thereto.
         </li>
         <li>
-          <strong>&quot;Organizer Earning&quot;</strong> means the ticket price less the applicable
-          Platform Commission, credited to the Organizer&apos;s account.
+          <strong>“Organizer Earning”</strong> means the full ticket price set by the Organizer,
+          which is credited to the Organizer’s account, the Platform Service Fee being borne by the
+          Customer.
         </li>
         <li>
-          <strong>&quot;Callback&quot;</strong> means the secure, authenticated message sent by a
-          payment provider to our backend confirming the outcome of a Payment.
+          <strong>“Callback”</strong> means the secure message which a payment provider sends to our
+          servers in order to communicate the outcome of a Payment.
+        </li>
+        <li>
+          <strong>“Status Enquiry”</strong> means a request which our servers make directly to
+          Safaricom in order to ascertain the outcome of a Payment.
         </li>
       </ul>
 
-      <h2>2. Supported payment methods</h2>
+      <h2>2. Supported Payment Methods</h2>
       <p>
-        At launch, TicketFlow Kenya supports payments via <strong>M-Pesa STK Push</strong>{' '}
-        (Lipa na M-Pesa Online), Safaricom&apos;s mobile money checkout. Our payment architecture
-        is deliberately modular, so additional methods such as card payments, Flutterwave, or
-        Paystack may be added in future without changing how Orders or Tickets fundamentally work.
+        At present, TicketFlow Kenya accepts payment by <strong>M-Pesa STK Push</strong> (Lipa na
+        M-Pesa Online), being Safaricom’s mobile money checkout. Inasmuch as our payment
+        architecture is deliberately modular, additional methods, such as card payments,
+        Flutterwave or Paystack, may be introduced in future without any fundamental change to the
+        manner in which Orders and Tickets operate.
       </p>
 
-      <h2>3. How an M-Pesa payment works</h2>
+      <h2>3. The M-Pesa Payment Process</h2>
       <ol>
         <li>
-          You select Tickets and create an Order. The Order is held as <strong>Pending</strong> and
-          the selected Tickets are reserved so they cannot be sold to another Customer while
-          payment is completed.
+          You select Tickets and create an Order. The Order is thereupon held as{' '}
+          <strong>Pending</strong>, and the selected Tickets are reserved so that they may not be
+          sold to any other Customer whilst the payment is being completed.
         </li>
-        <li>You enter the M-Pesa phone number you wish to pay with and confirm.</li>
-        <li>We send an STK Push request to Daraja, which triggers a payment prompt on that phone number.</li>
-        <li>You enter your M-Pesa PIN on your own device to authorise the payment. We never see, transmit, or store your PIN.</li>
-        <li>Safaricom sends us a Callback confirming whether the Payment succeeded or failed.</li>
+        <li>You enter the M-Pesa telephone number with which you wish to pay, and confirm it.</li>
+        <li>We send an STK Push request to Daraja, whereupon a payment prompt appears on the said telephone number.</li>
         <li>
-          <strong>Only that Callback can mark your Payment as successful</strong> — your Ticket
-          and Order status are never set to &quot;Paid&quot; based on what your browser reports,
-          which protects both Customers and Organizers from manipulated or spoofed payment
-          confirmations.
+          You authorise the payment by entering your M-Pesa PIN on your own device. We shall at no
+          time see, transmit or store your PIN.
         </li>
         <li>
-          On success, your QR-code Ticket(s) are generated immediately and become available under
-          &quot;My Tickets&quot;.
+          Safaricom informs us whether the Payment succeeded or failed, either by means of a
+          Callback or in response to a Status Enquiry.
+        </li>
+        <li>
+          <strong>A Payment may be marked as successful only upon such confirmation from
+          Safaricom.</strong> Accordingly, neither your Ticket nor your Order shall be marked “Paid”
+          on the basis of anything which your browser reports, whereby both Customers and Organizers
+          are protected against manipulated or spoofed payment confirmations.
+        </li>
+        <li>
+          Upon a successful Payment, your QR-code Ticket or Tickets shall be generated forthwith and
+          made available under “My Tickets”.
         </li>
       </ol>
 
-      <h2>4. Payment statuses</h2>
+      <h2>4. Payment Statuses</h2>
       <ul>
-        <li><strong>Pending</strong> — Payment has been initiated and we are awaiting confirmation.</li>
-        <li><strong>Success</strong> — Payment confirmed by the payment provider; Tickets are issued.</li>
+        <li><strong>Pending</strong>: the Payment has been initiated and confirmation is awaited.</li>
+        <li><strong>Success</strong>: Safaricom has confirmed the Payment, and the Tickets have been issued.</li>
         <li>
-          <strong>Failed</strong> — Payment was not completed, for example due to insufficient
-          funds, PIN entry cancellation, or timeout; any reserved Tickets are released back into
-          inventory.
+          <strong>Failed</strong>: the Payment was not completed, for example by reason of
+          insufficient funds or an incorrect PIN, whereupon any reserved Tickets are released back
+          into inventory.
         </li>
-        <li><strong>Cancelled</strong> — the Payment attempt was cancelled before completion.</li>
+        <li><strong>Cancelled</strong>: the Payment attempt was cancelled prior to its completion.</li>
+        <li>
+          <strong>Expired</strong>: the payment prompt was not answered in time. Inasmuch as no
+          money has left your account, you may simply request a fresh prompt.
+        </li>
       </ul>
 
-      <h2>5. Order statuses</h2>
+      <h2>5. Order Statuses</h2>
       <ul>
-        <li><strong>Pending</strong> — Order created, awaiting successful Payment.</li>
-        <li><strong>Paid</strong> — Payment confirmed; Tickets issued.</li>
-        <li><strong>Failed</strong> — Payment did not succeed; the Order did not result in a sale.</li>
-        <li><strong>Cancelled</strong> — Order cancelled before or instead of Payment.</li>
+        <li><strong>Pending</strong>: the Order has been created and a successful Payment is awaited.</li>
+        <li><strong>Paid</strong>: the Payment has been confirmed and the Tickets have been issued.</li>
+        <li><strong>Failed</strong>: the Payment did not succeed, and accordingly the Order did not result in a sale.</li>
+        <li><strong>Cancelled</strong>: the Order was cancelled prior to, or in lieu of, Payment.</li>
       </ul>
 
-      <h2>6. Platform Commission</h2>
+      <h2>6. Platform Service Fee</h2>
       <p>
-        TicketFlow Kenya charges a Platform Service Fee on each Order —{' '}
-        <strong>nine per cent (9%) of the ticket price by default</strong> — added on top of the
-        ticket price and paid by the buyer at checkout. The full ticket price, the Organizer
-        Earning, is recorded against the Organizer&apos;s account. The fee is charged
-        only on completed, successful sales; there is <strong>no charge</strong> on pending,
-        failed, or cancelled Orders. Any future change to the default commission rate will be
-        communicated to Organizers in advance and will apply only to new sales made after the
-        change takes effect.
+        TicketFlow Kenya charges a Platform Service Fee on each Order which, unless otherwise
+        notified, amounts to <strong>nine per cent (9%) of the ticket price</strong>. The fee is
+        added to the ticket price and paid by the Customer at checkout, whereas the full ticket
+        price, being the Organizer Earning, is recorded against the Organizer’s account. The fee is
+        chargeable only upon completed and successful sales; accordingly, <strong>no fee</strong> is
+        charged in respect of pending, failed, expired or cancelled Orders. Any future change to the
+        default rate shall be communicated to Organizers in advance and shall apply only to sales
+        made after such change takes effect.
       </p>
 
-      <h2>7. Currency and pricing</h2>
+      <h2>7. Currency and Pricing</h2>
       <p>
-        All prices on the Platform are listed and charged in <strong>Kenyan Shillings
-        (KES)</strong> unless stated otherwise. Organizers are solely responsible for setting
-        accurate ticket prices, including any applicable taxes they are required to account for
-        under Kenyan law.
+        Save as otherwise stated, all prices on the Platform are listed and charged in{' '}
+        <strong>Kenyan Shillings (KES)</strong>. Organizers shall be solely responsible for setting
+        accurate ticket prices, including any applicable taxes for which they are required to
+        account under Kenyan law.
       </p>
 
-      <h2>8. Failed and pending payments</h2>
+      <h2>8. Unsuccessful and Pending Payments</h2>
       <p>
-        If an M-Pesa prompt times out, is cancelled, or fails, the Order is marked{' '}
-        <strong>Failed</strong> and any reserved ticket stock is automatically released so other
-        Customers may purchase it. You may simply attempt the purchase again. If you were charged
-        by M-Pesa but your Order still shows as Pending or Failed after a reasonable time, contact
-        us immediately at <strong>payments@ticketflow.co.ke</strong> with your M-Pesa transaction
-        message so we can investigate.
+        In the event that an M-Pesa prompt expires, is cancelled or fails, the Order shall be marked{' '}
+        <strong>Failed</strong> and any reserved ticket stock shall be released automatically so
+        that other Customers may purchase it, whereupon you may attempt the purchase afresh.
+        Notwithstanding the foregoing, should Safaricom subsequently confirm that the Payment was in
+        fact successful, TicketFlow Kenya shall honour that confirmation and issue your Tickets. If
+        M-Pesa has debited your account but your Order continues to show as Pending or Failed after
+        a reasonable time, you should contact us forthwith at{' '}
+        <strong>payments@ticketflow.co.ke</strong>, quoting your M-Pesa transaction message, so that
+        we may investigate the matter.
       </p>
 
       <h2>9. Refunds</h2>
       <p>
-        Refund eligibility depends on the circumstances of the Order — see our{' '}
-        <a href="/legal/ticket-purchase-policy">Ticket Purchase Policy</a> for full details. In
-        summary:
+        Eligibility for a refund depends upon the circumstances of the Order concerned, as more
+        particularly set out in our <a href="/legal/ticket-purchase-policy">Ticket Purchase
+        Policy</a>. In summary:
       </p>
       <ul>
         <li>
-          If an Event is cancelled by its Organizer and is not rescheduled, affected Ticket
-          holders are entitled to a refund.
+          where an Event is cancelled by its Organizer and is not rescheduled, the affected Ticket
+          holders shall be entitled to a refund;
         </li>
         <li>
-          We do not process card or M-Pesa chargebacks directly; approved refunds are issued back
-          to the original payment method, for example the M-Pesa number used, where technically
-          possible.
+          we do not process card or M-Pesa chargebacks directly; approved refunds shall be issued to
+          the original payment method, for example the M-Pesa number used, insofar as is
+          technically possible; and
         </li>
         <li>
-          Refunds are <strong>not available</strong> simply because a Customer changes their mind,
-          except where required by Kenyan consumer protection law.
+          refunds are <strong>not available</strong> merely because a Customer has changed his or
+          her mind, save where Kenyan consumer protection law requires otherwise.
         </li>
       </ul>
 
-      <h2>10. Disputes and chargebacks</h2>
+      <h2>10. Disputes and Chargebacks</h2>
       <p>
-        If you believe you were charged in error, contact us first at{' '}
-        <strong>payments@ticketflow.co.ke</strong> with your Order number and M-Pesa transaction
-        code so that we can investigate using our payment and audit records. We aim to resolve
-        Payment disputes within <strong>fourteen (14) business days</strong> of receiving a
-        complete report.
+        Should you believe that you have been charged in error, you are requested first to contact
+        us at <strong>payments@ticketflow.co.ke</strong>, quoting your Order number and M-Pesa
+        transaction code, so that we may investigate the matter by reference to our payment and
+        audit records. We endeavour to resolve Payment disputes within{' '}
+        <strong>fourteen (14) business days</strong> of receipt of a complete report.
       </p>
 
-      <h2>11. Organizer payouts</h2>
+      <h2>11. Payouts to Organizers</h2>
       <p>
-        Organizer Earnings accrue against the Organizer&apos;s account as sales are confirmed.
-        Payout schedules, methods, and any minimum payout thresholds will be communicated
-        separately to Organizers and may evolve as the Platform grows; see our{' '}
-        <a href="/legal/event-organizer-policy">Event Organizer Policy</a> for further detail.
+        Organizer Earnings accrue to the Organizer’s account as sales are confirmed. Payout
+        schedules, methods and any minimum payout thresholds shall be communicated separately to
+        Organizers and may be revised as the Platform develops. Further detail is set out in our{' '}
+        <a href="/legal/event-organizer-policy">Event Organizer Policy</a>.
       </p>
 
-      <h2>12. Anti-fraud and compliance</h2>
+      <h2>12. Prevention of Fraud and Compliance</h2>
       <p>
-        We reserve the right to delay, hold, or decline a Payment, Order, or payout where we
-        reasonably suspect fraud, money laundering, or a violation of these Policies or applicable
-        law, including any obligations under Kenyan anti-money-laundering legislation. Where
-        practicable, we will notify the affected User and the reason for the action taken.
+        We reserve the right to delay, withhold or decline any Payment, Order or payout where we
+        reasonably suspect fraud, money laundering, or a breach of the Policies or of applicable
+        law, including any obligation arising under Kenyan anti-money-laundering legislation. Where
+        practicable, we shall notify the affected User of the action taken and of the reason
+        therefor.
       </p>
 
       <h2>13. Security</h2>
       <p>
-        We do not store M-Pesa PINs, card numbers, or card CVV codes. Payment confirmations are
-        received only over secure, authenticated Callbacks from our payment providers. Sensitive
-        payment events are recorded in an internal audit log for fraud detection and dispute
-        resolution purposes.
+        We do not store M-Pesa PINs, card numbers or card CVV codes. Payment outcomes are accepted
+        only from Safaricom, whether by means of an authenticated Callback or in response to a
+        Status Enquiry. Sensitive payment events are recorded in an internal audit log for the
+        purposes of fraud detection and dispute resolution.
       </p>
 
-      <h2>14. Limitation of liability</h2>
+      <h2>14. Limitation of Liability</h2>
       <p>
-        To the maximum extent permitted by Kenyan law, TicketFlow Kenya is not liable for delays
-        or failures in Payment processing caused by a third-party payment provider, including
-        Safaricom Daraja, network outages, or events beyond our reasonable control.
+        To the maximum extent permitted by Kenyan law, TicketFlow Kenya shall not be liable for any
+        delay or failure in the processing of a Payment which is caused by a third-party payment
+        provider, including Safaricom Daraja, by network outages, or by any other event beyond our
+        reasonable control.
       </p>
 
-      <h2>15. Changes to this Policy</h2>
+      <h2>15. Amendments to this Policy</h2>
       <p>
-        We may update this Payment Policy as we add new payment methods or as regulatory
-        requirements change. The version of this Policy in force at the time of a transaction
-        applies to that transaction.
+        We may amend this Payment Policy as new payment methods are introduced or as regulatory
+        requirements change. Notwithstanding any such amendment, the version of this Policy in force
+        at the time of a transaction shall apply to that transaction.
       </p>
 
-      <h2>16. Contact us</h2>
+      <h2>16. Contact</h2>
       <p>
-        For Payment queries, contact <strong>payments@ticketflow.co.ke</strong>.
+        Any enquiry concerning a Payment should be addressed to <strong>payments@ticketflow.co.ke</strong>.
       </p>
     </LegalLayout>
   );
