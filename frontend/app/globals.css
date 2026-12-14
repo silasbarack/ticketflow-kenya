@@ -1180,3 +1180,20 @@ html.tf-intro-done .tf-intro { display: none; }
   .tf-intro-glow, .tf-intro-mark, .tf-intro-word, .tf-intro-tagline { animation: none; opacity: 1; transform: none; filter: none; clip-path: none; }
   .tf-intro-trail, .tf-intro-shine, .tf-intro-bar { display: none; }
 }
+
+/* ==========================================================================
+   Legal pages (components/LegalLayout.tsx). The policies are long, so the
+   headings, lists and placeholders need to stand out from the body text.
+   ========================================================================== */
+.prose-legal h2 { margin-top: 2.25rem; padding-top: 1rem; border-top: 2px solid var(--pw-ink); font-size: 1.15rem; line-height: 1.3; font-weight: 900; color: var(--pw-ink); }
+.prose-legal h3 { margin-top: 1.25rem; font-size: 1rem; font-weight: 700; color: var(--pw-ink); }
+.prose-legal ul { list-style: disc; padding-left: 1.4rem; }
+.prose-legal ol { list-style: decimal; padding-left: 1.4rem; }
+.prose-legal li + li { margin-top: .4rem; }
+.prose-legal a { color: var(--tf-red); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.prose-legal table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.prose-legal th, .prose-legal td { border: 1.5px solid var(--pw-ink); padding: .5rem .65rem; text-align: left; vertical-align: top; }
+.prose-legal th { background: var(--pw-sun); font-weight: 800; }
+.prose-legal .legal-table { overflow-x: auto; }
+.prose-legal .legal-placeholder { background: var(--pw-sun); padding: 0 .3rem; font-weight: 700; color: var(--pw-ink); }
+.prose-legal .legal-summary { border: 2px solid var(--pw-ink); background: #fffbea; padding: 1rem 1.25rem; }

@@ -14,6 +14,20 @@ const POLICIES = [
   { label: 'Cookie Policy', href: '/legal/cookie-policy' },
 ];
 
+/**
+ * A fact the policies need but the business has not confirmed yet (registered
+ * name, address, DPO contact...). Rendered highlighted so it cannot go live
+ * unnoticed; search the legal pages for `<Placeholder` to find every one.
+ */
+export function Placeholder({ children }: { children: ReactNode }) {
+  return <span className="legal-placeholder">[PLACEHOLDER: {children}]</span>;
+}
+
+/** A plain-language summary box shown at the top of a policy. */
+export function LegalSummary({ children }: { children: ReactNode }) {
+  return <div className="legal-summary">{children}</div>;
+}
+
 export default function LegalLayout({
   title,
   effectiveDate,
