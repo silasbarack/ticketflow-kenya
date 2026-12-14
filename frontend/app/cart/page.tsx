@@ -26,7 +26,7 @@ import { AttendeeInfo, CartItem, EventItem } from '@/types';
 import { formatCurrency, formatDateTime } from '@/lib/format';
 import { SERVICE_FEE_PERCENT, serviceFeeFor, totalWithServiceFee } from '@/lib/fees';
 import { isValidKenyanPhone, KENYA_PHONE_MESSAGE } from '@/lib/phone';
-import { tierLabel } from '@/lib/tiers';
+import { tierCategoryNote } from '@/lib/tiers';
 import Container from '@/components/ui/Container';
 import { Input, Label } from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
@@ -497,7 +497,7 @@ function BookingFlow() {
                     <div className="min-w-0">
                       <p className="truncate font-semibold text-navy-900">{item.ticketTypeName}</p>
                       <p className="tnum text-xs text-muted">
-                        {tierLabel(item.ticketTypeCategory)} · {item.quantity} × {formatCurrency(item.price)}
+                        {[tierCategoryNote(item.ticketTypeCategory, item.ticketTypeName), `${item.quantity} × ${formatCurrency(item.price)}`].filter(Boolean).join(' · ')}
                       </p>
                     </div>
                     <span className="tnum shrink-0 font-semibold text-navy-900">

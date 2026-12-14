@@ -45,6 +45,24 @@ export function tierLabel(category: string): string {
   return TIER_LABELS[category as TicketTypeCategory] ?? category.replace(/_/g, ' ');
 }
 
+/**
+ * The category label to show beside a tier's own name, or '' when the name
+ * already says it (a tier named "VIP" in the VIP category), so the UI never
+ * prints "VIP · VIP".
+ */
+export function tierCategoryNote(category: string | null | undefined, name: string | null | undefined): string {
+  if (!category) return '';
+  const label = tierLabel(category);
+  const squash = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return name && squash(label) === squash(name) ? '' : label;
+}
+
+/** "Name · Category", dropping the category when the name already says it. */
+export function tierDisplayName(category: string | null | undefined, name: string | null | undefined): string {
+  const note = tierCategoryNote(category, name);
+  return [name, note].filter(Boolean).join(' · ');
+}
+
 export type TierStatus = 'AVAILABLE' | 'SOLD_OUT' | 'CLOSED' | 'NOT_YET_ON_SALE';
 
 /**

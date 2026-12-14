@@ -15,13 +15,16 @@ function XIcon() {
   );
 }
 
+// Each icon shows only once its profile address is set, so the footer never
+// links to a page that doesn't exist. Next inlines NEXT_PUBLIC_* at build time,
+// so set these on the Render service and redeploy.
 const SOCIALS = [
-  { label: 'Facebook', icon: <Facebook size={16} />, bg: '#1877f2' },
-  { label: 'Instagram', icon: <Instagram size={16} />, bg: 'linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)' },
-  { label: 'X', icon: <XIcon />, bg: '#111' },
-  { label: 'YouTube', icon: <Youtube size={16} />, bg: '#ff0000' },
-  { label: 'LinkedIn', icon: <Linkedin size={16} />, bg: '#0a66c2' },
-];
+  { label: 'Facebook', href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_URL, icon: <Facebook size={16} />, bg: '#1877f2' },
+  { label: 'Instagram', href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM_URL, icon: <Instagram size={16} />, bg: 'linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)' },
+  { label: 'X', href: process.env.NEXT_PUBLIC_SOCIAL_X_URL, icon: <XIcon />, bg: '#111' },
+  { label: 'YouTube', href: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE_URL, icon: <Youtube size={16} />, bg: '#ff0000' },
+  { label: 'LinkedIn', href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL, icon: <Linkedin size={16} />, bg: '#0a66c2' },
+].flatMap(({ href, ...social }) => (href && /^https:\/\//.test(href) ? [{ ...social, href }] : []));
 
 export default function Footer() {
   function subscribe(event: FormEvent<HTMLFormElement>) {
@@ -59,13 +62,23 @@ export default function Footer() {
 
           <div className="tf-footer-col">
             <h3>Connect With Us</h3>
-            <div className="tf-socials">
-              {SOCIALS.map((social) => (
-                <a key={social.label} href="#contact" className="tf-social" style={{ background: social.bg }} aria-label={social.label}>
-                  {social.icon}
-                </a>
-              ))}
-            </div>
+            {SOCIALS.length > 0 && (
+              <div className="tf-socials">
+                {SOCIALS.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tf-social"
+                    style={{ background: social.bg }}
+                    aria-label={`TicketFlow Kenya on ${social.label}`}
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
+            )}
             <a className="tf-contact" href="mailto:support@ticketflow.co.ke"><Mail size={15} /> support@ticketflow.co.ke</a>
             <span className="tf-contact"><Phone size={15} /> Pay &amp; get help via M-Pesa</span>
             <span className="tf-contact"><MapPin size={15} /> Nairobi, Kenya</span>
