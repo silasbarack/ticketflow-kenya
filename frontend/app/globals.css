@@ -968,11 +968,20 @@ h1, h2 { text-transform: uppercase; letter-spacing: -.015em; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 0% 100%, rgba(230, 0, 45, .55) 0%, rgba(230, 0, 45, 0) 55%),
-    radial-gradient(70% 70% at 100% 0%, rgba(255, 61, 99, .28) 0%, rgba(255, 61, 99, 0) 60%),
-    linear-gradient(135deg, #17080d 0%, #0d0d12 48%, #12070b 100%);
+  background: #0d0d12;
   box-shadow: 10px 10px 0 var(--tf-red);
+}
+/* Live night-show photo behind the band, darkened so the copy and the
+   perk cards stay readable, with the red glow kept over it. */
+.gp-org-photo { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.gp-org-photo img { object-fit: cover; object-position: 50% 35%; animation: gp-hero-zoom 30s ease-in-out infinite alternate; }
+.gp-org-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(110% 80% at 0% 100%, rgba(230, 0, 45, .5) 0%, rgba(230, 0, 45, 0) 55%),
+    linear-gradient(90deg, rgba(10, 8, 12, .93) 0%, rgba(10, 8, 12, .8) 42%, rgba(10, 8, 12, .55) 100%);
 }
 .gp-org::before { /* faint ticket mark */
   content: "";
@@ -1022,8 +1031,8 @@ h1, h2 { text-transform: uppercase; letter-spacing: -.015em; }
   counter-increment: perk;
   align-items: center;
   padding: 18px 20px 18px 18px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025));
-  border: 1px solid rgba(255, 255, 255, .1);
+  background: linear-gradient(180deg, rgba(20, 16, 22, .72), rgba(12, 10, 14, .6));
+  border: 1px solid rgba(255, 255, 255, .12);
   border-left: 3px solid var(--tf-red);
   backdrop-filter: blur(6px);
   transition: transform .2s ease, border-color .2s ease, background .2s ease;
@@ -1057,4 +1066,12 @@ h1, h2 { text-transform: uppercase; letter-spacing: -.015em; }
   .gp-org { box-shadow: 6px 6px 0 var(--tf-red); }
   .gp-org::before { width: 260px; height: 260px; right: -70px; bottom: -40px; }
 }
-@media (prefers-reduced-motion: reduce) { .gp-org-perks li { transition: none; } }
+@media (max-width: 860px) {
+  .gp-org-photo::after {
+    background:
+      radial-gradient(120% 60% at 0% 100%, rgba(230, 0, 45, .45) 0%, rgba(230, 0, 45, 0) 60%),
+      linear-gradient(180deg, rgba(10, 8, 12, .5) 0%, rgba(10, 8, 12, .72) 40%, rgba(10, 8, 12, .8) 100%);
+  }
+  .gp-org-photo img { object-position: 30% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .gp-org-perks li { transition: none; } .gp-org-photo img { animation: none; } }
