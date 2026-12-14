@@ -959,3 +959,119 @@ h1, h2 { text-transform: uppercase; letter-spacing: -.015em; }
   .tf-header-right { gap: 6px; }
   .tf-header-right .tf-icon-btn { width: 38px; height: 38px; }
 }
+
+/* ---------------- Organizer band: premium ----------------
+   Midnight ink with soft TicketFlow-red light, a faint ticket mark and
+   glass perk cards. Keeps the Poster Wall outline but trades the flat red
+   fill for depth. */
+.gp-org {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0d0d12;
+  box-shadow: 10px 10px 0 var(--tf-red);
+}
+/* Live night-show photo behind the band, darkened so the copy and the
+   perk cards stay readable, with the red glow kept over it. */
+.gp-org-photo { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.gp-org-photo img { object-fit: cover; object-position: 50% 35%; animation: gp-hero-zoom 30s ease-in-out infinite alternate; }
+.gp-org-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(110% 80% at 0% 100%, rgba(230, 0, 45, .5) 0%, rgba(230, 0, 45, 0) 55%),
+    linear-gradient(90deg, rgba(10, 8, 12, .93) 0%, rgba(10, 8, 12, .8) 42%, rgba(10, 8, 12, .55) 100%);
+}
+.gp-org::before { /* faint ticket mark */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -60px;
+  bottom: -70px;
+  width: 420px;
+  height: 420px;
+  background: url("/brand/ticketflow-mark.png") center / contain no-repeat;
+  opacity: .07;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.gp-org::after { /* thin highlight along the top edge */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 214, 0, .7) 30%, rgba(255, 61, 99, .9) 70%, transparent);
+  pointer-events: none;
+}
+.gp-org-copy .gp-mono {
+  transform: none;
+  background: rgba(255, 214, 0, .08);
+  color: var(--pw-sun);
+  border: 1px solid rgba(255, 214, 0, .45);
+  padding: 7px 12px;
+  letter-spacing: .18em;
+  font-size: 12px;
+}
+.gp-org-copy h2 { text-shadow: none; color: #fff; }
+.gp-org-copy h2 .gp-accent-white {
+  background: linear-gradient(90deg, var(--pw-sun) 0%, #ffb800 55%, #ff7a3d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gp-org-copy p { color: #c9ccd3; }
+.gp-org .gp-btn-white { background: var(--tf-red); color: #fff; border-color: var(--tf-red); box-shadow: 4px 4px 0 #000; }
+.gp-org .gp-btn-white:hover { background: #ff1a45; }
+.gp-org .gp-btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .55); box-shadow: none; }
+.gp-org .gp-btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
+.gp-org-perks { counter-reset: perk; }
+.gp-org-perks li {
+  position: relative;
+  counter-increment: perk;
+  align-items: center;
+  padding: 18px 20px 18px 18px;
+  background: linear-gradient(180deg, rgba(20, 16, 22, .72), rgba(12, 10, 14, .6));
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-left: 3px solid var(--tf-red);
+  backdrop-filter: blur(6px);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+@media (hover: hover) {
+  .gp-org-perks li:hover { transform: translateX(4px); border-color: rgba(255, 255, 255, .22); border-left-color: var(--pw-sun); }
+}
+.gp-org-perks li::after { /* 01, 02 … */
+  content: counter(perk, decimal-leading-zero);
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-family: var(--tf-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: rgba(255, 255, 255, .28);
+}
+.gp-org-perks li svg {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--tf-red);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(230, 0, 45, .18);
+}
+.gp-org-perks b { color: #fff; padding-right: 26px; }
+.gp-org-perks small { color: #a9adb6; }
+@media (max-width: 640px) {
+  .gp-org { box-shadow: 6px 6px 0 var(--tf-red); }
+  .gp-org::before { width: 260px; height: 260px; right: -70px; bottom: -40px; }
+}
+@media (max-width: 860px) {
+  .gp-org-photo::after {
+    background:
+      radial-gradient(120% 60% at 0% 100%, rgba(230, 0, 45, .45) 0%, rgba(230, 0, 45, 0) 60%),
+      linear-gradient(180deg, rgba(10, 8, 12, .5) 0%, rgba(10, 8, 12, .72) 40%, rgba(10, 8, 12, .8) 100%);
+  }
+  .gp-org-photo img { object-position: 30% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .gp-org-perks li { transition: none; } .gp-org-photo img { animation: none; } }

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -145,6 +146,9 @@ export default function HomePage() {
       <section className="gp-section" id="for-organizers">
         <div className="container-page">
           <Reveal className="gp-org">
+            <div className="gp-org-photo" aria-hidden="true">
+              <Image src="/organizers-night.jpg" alt="" fill sizes="(max-width: 1320px) 100vw, 1240px" />
+            </div>
             <div className="gp-org-copy">
               <span className="gp-mono">For event organizers</span>
               <h2>Sell out your next event.<br /><span className="gp-accent gp-accent-white">No website needed.</span></h2>
