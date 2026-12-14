@@ -11,7 +11,7 @@ import { SERVICE_FEE_PERCENT } from '@/lib/fees';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { api } from '@/lib/api';
-import { getTierStatus, sortTiers, tierLabel } from '@/lib/tiers';
+import { getTierStatus, sortTiers, tierCategoryNote } from '@/lib/tiers';
 
 function eventDateLabel(value: string) {
   return new Intl.DateTimeFormat('en-KE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Nairobi' }).format(new Date(value));
@@ -133,7 +133,9 @@ export default function EventDetailClient({ initialEvent }: { initialEvent: Even
                 return (
                   <div key={tier.id} className={'ticket-tier' + (available ? '' : ' unavailable')}>
                     <div>
-                      <small className={'tier-chip tier-' + tier.category.toLowerCase()}>{tierLabel(tier.category)}</small>
+                      {tierCategoryNote(tier.category, tier.name) && (
+                        <small className={'tier-chip tier-' + tier.category.toLowerCase()}>{tierCategoryNote(tier.category, tier.name)}</small>
+                      )}
                       <b>{tier.name}</b>
                       <span>{formatCurrency(tier.price)}</span>
                       {tier.description && <em>{tier.description}</em>}

@@ -4,7 +4,7 @@ import { Minus, Plus } from 'lucide-react';
 import { TicketType, TicketTypeCategory } from '@/types';
 import { formatCurrency, formatDate } from '@/lib/format';
 import { SERVICE_FEE_PERCENT, serviceFeeFor } from '@/lib/fees';
-import { TIER_BLURBS, TIER_TINT_COLORS, getTierStatus, sortTiers, tierLabel } from '@/lib/tiers';
+import { TIER_BLURBS, TIER_TINT_COLORS, getTierStatus, sortTiers, tierCategoryNote } from '@/lib/tiers';
 
 const STATUS_COPY: Record<string, string> = {
   SOLD_OUT: 'Sold out',
@@ -51,12 +51,14 @@ export default function TicketTierSelector({
           >
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0">
-                <span
-                  className={`eyebrow inline-flex rounded-full px-2 py-1 ring-1 ring-inset ${tint}`}
-                >
-                  {tierLabel(tt.category)}
-                </span>
-                <p className="mt-2 text-[15px] font-bold text-navy-900">{tt.name}</p>
+                {tierCategoryNote(tt.category, tt.name) && (
+                  <span
+                    className={`eyebrow mb-2 inline-flex rounded-full px-2 py-1 ring-1 ring-inset ${tint}`}
+                  >
+                    {tierCategoryNote(tt.category, tt.name)}
+                  </span>
+                )}
+                <p className="text-[15px] font-bold text-navy-900">{tt.name}</p>
                 {blurb && <p className="mt-1 text-[13px] leading-relaxed text-muted">{blurb}</p>}
               </div>
 

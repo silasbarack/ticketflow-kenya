@@ -166,7 +166,7 @@ export default function SupportChat() {
         aria-expanded={open}
         aria-controls="support-chat"
         className={clsx(
-          'fixed bottom-4 right-4 z-40 flex h-14 items-center gap-2 rounded-full text-sm font-extrabold shadow-elevated transition hover:-translate-y-0.5 sm:bottom-6 sm:right-6',
+          'fixed bottom-3 right-3 z-40 flex h-12 items-center gap-2 rounded-full text-sm font-extrabold shadow-elevated transition hover:-translate-y-0.5 sm:bottom-6 sm:right-6 sm:h-14',
           open ? 'bg-ink-900 px-5 text-white' : 'border border-line bg-white pl-1.5 pr-1.5 text-navy-900 sm:pr-5',
         )}
       >
@@ -174,7 +174,7 @@ export default function SupportChat() {
           <X className="h-5 w-5" aria-hidden="true" />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={AI_MARK} alt="" width={44} height={44} className="h-11 w-11" />
+          <img src={AI_MARK} alt="" width={44} height={44} className="h-9 w-9 sm:h-11 sm:w-11" />
         )}
         <span className="hidden sm:inline">{open ? 'Close' : 'Ask TicketFlow AI'}</span>
         <span className="sr-only sm:hidden">{open ? 'Close help' : 'Open help'}</span>

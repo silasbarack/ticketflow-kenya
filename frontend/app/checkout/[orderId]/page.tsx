@@ -27,7 +27,7 @@ import {
   maskKenyanPhone,
   normalizeKenyanPhone,
 } from '@/lib/phone';
-import { tierLabel } from '@/lib/tiers';
+import { tierCategoryNote, tierDisplayName } from '@/lib/tiers';
 import { payPhoneKey } from '@/lib/payment-flow';
 import Container from '@/components/ui/Container';
 import { Input, Label } from '@/components/ui/Input';
@@ -136,7 +136,7 @@ function CheckoutContent() {
                 <div key={ticket.id} className="overflow-hidden rounded-card border border-line bg-white shadow-card">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-100 bg-brand-50 px-5 py-3">
                     <span className="eyebrow text-brand-700">
-                      {ticket.ticketType?.name} · {tierLabel(ticket.ticketType?.category ?? '')}
+                      {tierDisplayName(ticket.ticketType?.category, ticket.ticketType?.name)}
                     </span>
                     <span className="tnum font-mono text-xs text-navy-600">{ticket.ticketCode}</span>
                   </div>
@@ -153,7 +153,7 @@ function CheckoutContent() {
                       <Row label="Event" value={order.event.title} />
                       <Row
                         label="Tier"
-                        value={`${ticket.ticketType?.name} (${tierLabel(ticket.ticketType?.category ?? '')})`}
+                        value={tierDisplayName(ticket.ticketType?.category, ticket.ticketType?.name)}
                       />
                       <Row label="Face value" value={formatCurrency(ticket.ticketType?.price ?? 0)} />
                       <Row label="Venue" value={`${order.event.venue}, ${order.event.city}`} />
@@ -320,7 +320,7 @@ function CheckoutContent() {
                 <div className="min-w-0">
                   <p className="truncate font-semibold text-navy-900">{item.ticketType.name}</p>
                   <p className="tnum text-xs text-muted">
-                    {tierLabel(item.ticketType.category)} · {item.quantity} × {formatCurrency(item.unitPrice)}
+                    {[tierCategoryNote(item.ticketType.category, item.ticketType.name), `${item.quantity} × ${formatCurrency(item.unitPrice)}`].filter(Boolean).join(' · ')}
                   </p>
                 </div>
                 <span className="tnum shrink-0 font-semibold text-navy-900">{formatCurrency(item.subtotal)}</span>

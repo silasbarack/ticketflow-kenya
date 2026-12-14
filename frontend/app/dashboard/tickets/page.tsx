@@ -12,7 +12,7 @@ import Container from '@/components/ui/Container';
 import Skeleton from '@/components/ui/Skeleton';
 import { Ticket } from '@/types';
 import { formatDateTime } from '@/lib/format';
-import { tierLabel } from '@/lib/tiers';
+import { tierDisplayName } from '@/lib/tiers';
 
 function MyTicketsContent() {
   const { data: tickets, isLoading } = useQuery({
@@ -68,7 +68,7 @@ function MyTicketsContent() {
                 {/* Stub header — the tier, the way it reads on the ticket itself */}
                 <div className="flex items-center justify-between gap-2 border-b border-brand-100 bg-brand-50 px-4 py-3">
                   <span className="eyebrow truncate text-brand-700">
-                    {ticket.ticketType.name} · {tierLabel(ticket.ticketType.category)}
+                    {tierDisplayName(ticket.ticketType.category, ticket.ticketType.name)}
                   </span>
                   <QrCode
                     className="h-4 w-4 shrink-0 text-brand-600 transition-colors group-hover:text-brand-800"

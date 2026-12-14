@@ -403,7 +403,7 @@ h1, h2, h3, .font-display { font-family: var(--tf-display); }
 .tf-newsletter button { border: 0; background: var(--tf-red); color: #fff; padding: 0 16px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s ease; }
 .tf-newsletter button:hover { background: var(--tf-red-600); }
 .tf-mpesa { margin-top: 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--tf-muted); }
-.tf-footer-bottom { margin-top: 36px; padding: 16px 0 20px; border-top: 1px solid var(--tf-line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--tf-muted); }
+.tf-footer-bottom { margin-top: 36px; padding: 16px 0 96px; border-top: 1px solid var(--tf-line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--tf-muted); }
 .tf-footer-bottom .tf-script { font-size: 18px; color: var(--tf-ink); }
 
 /* ==================================================================== */
@@ -588,7 +588,8 @@ h1, h2, h3, .font-display { font-family: var(--tf-display); }
 }
 
 @keyframes tf-fade { from { opacity: 0; } to { opacity: 1; } }
-.tf-event-grid > .tf-reveal > * { width: 100%; }
+.tf-event-grid > .tf-reveal > *,
+.gp-card-grid > .tf-reveal > * { width: 100%; }
 
 /* ---------- Connection-aware loading bar (components/NavigationProgress.tsx) ---------- */
 .tf-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 9999; pointer-events: none; transition: opacity .3s ease .1s; }
