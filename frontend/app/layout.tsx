@@ -9,6 +9,8 @@ import NavigationProgress from '@/components/NavigationProgress';
 import Footer from '@/components/Footer';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
 import SupportChat from '@/components/SupportChat';
+import IntroSplash from '@/components/IntroSplash';
+import { INTRO_SEEN_KEY } from '@/lib/intro';
 import { BG_COLOR_KEY, BLACK } from '@/lib/appearance';
 
 // Roboto is the only typeface: body, headings (Black, uppercase), labels and the
@@ -47,8 +49,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `try{var c=localStorage.getItem('${BG_COLOR_KEY}');if(c){document.documentElement.style.setProperty('--bg-color',c);document.documentElement.dataset.theme=c.toLowerCase()==='${BLACK}'?'dark':'light';}}catch(e){}`,
           }}
         />
+        {/* Hide the brand intro before first paint once it has played this session. */}
+        <script
+          id="intro-seen"
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('${INTRO_SEEN_KEY}'))document.documentElement.classList.add('tf-intro-done');}catch(e){}`,
+          }}
+        />
       </head>
       <body className="min-h-screen font-sans text-navy-900 antialiased">
+        <IntroSplash />
         <Providers>
           {/* useSearchParams() inside needs a Suspense boundary. */}
           <Suspense fallback={null}>

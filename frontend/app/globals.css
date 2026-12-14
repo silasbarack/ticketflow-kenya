@@ -1075,3 +1075,107 @@ h1, h2 { text-transform: uppercase; letter-spacing: -.015em; }
   .gp-org-photo img { object-position: 30% 50%; }
 }
 @media (prefers-reduced-motion: reduce) { .gp-org-perks li { transition: none; } .gp-org-photo img { animation: none; } }
+
+/* ---------------- Brand intro (components/IntroSplash.tsx) ----------------
+   0.15s  ticket streaks in from the left, overshoots and settles
+   0.70s  wordmark is drawn out behind it
+   1.40s  a light sweeps across the letters, tagline rises
+   2.55s  the curtain lifts to reveal the page                              */
+html.tf-intro-done .tf-intro { display: none; }
+.tf-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #09090c;
+  cursor: pointer;
+  animation: tf-intro-lift .8s cubic-bezier(.76, 0, .24, 1) 2.55s forwards;
+}
+.tf-intro.is-leaving { animation: tf-intro-fade .45s ease forwards; }
+.tf-intro-glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 35% at 50% 52%, rgba(230, 0, 45, .32) 0%, rgba(230, 0, 45, 0) 70%),
+    radial-gradient(60% 50% at 50% 120%, rgba(230, 0, 45, .22) 0%, rgba(230, 0, 45, 0) 70%);
+  opacity: 0;
+  animation: tf-intro-glow 1.6s ease .1s forwards;
+}
+.tf-intro-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; width: min(560px, 84vw); }
+.tf-intro-lockup { position: relative; display: flex; align-items: center; width: 100%; }
+.tf-intro-mark { position: relative; z-index: 2; width: 35.64%; opacity: 0; will-change: transform, filter; animation: tf-intro-fly .9s cubic-bezier(.2, .9, .25, 1.15) .15s forwards; }
+.tf-intro-mark img { position: relative; display: block; width: 100%; height: auto; }
+.tf-intro-trail { /* speed streak, rides behind the flying ticket */
+  position: absolute;
+  right: 55%;
+  top: 38%;
+  width: 260%;
+  height: 26%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(230, 0, 45, 0) 0%, rgba(230, 0, 45, .5) 65%, rgba(255, 90, 120, .85) 100%);
+  filter: blur(7px);
+  transform-origin: right center;
+  animation: tf-intro-trail .9s ease-out .15s forwards;
+}
+.tf-intro-word { position: relative; width: 64.36%; clip-path: inset(0 100% 0 0); animation: tf-intro-draw .7s cubic-bezier(.65, 0, .35, 1) .7s forwards; }
+.tf-intro-word img { display: block; width: 100%; height: auto; }
+.tf-intro-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .95) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  -webkit-mask: url("/brand/intro-wordmark-light.png") center / 100% 100% no-repeat;
+  mask: url("/brand/intro-wordmark-light.png") center / 100% 100% no-repeat;
+  animation: tf-intro-shine .8s ease-in-out 1.4s forwards;
+}
+.tf-intro-tagline {
+  margin: 0;
+  font-family: var(--tf-script);
+  font-style: italic;
+  font-size: clamp(15px, 2.6vw, 19px);
+  letter-spacing: .04em;
+  color: #d6d8dd;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: tf-intro-rise .6s ease-out 1.45s forwards;
+}
+.tf-intro-tagline span { color: var(--tf-red); padding: 0 .3em; }
+.tf-intro-bar { position: relative; width: 120px; height: 2px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.tf-intro-bar::after { content: ""; position: absolute; inset: 0; background: var(--tf-red); transform-origin: left; transform: scaleX(0); animation: tf-intro-load 2.2s cubic-bezier(.4, 0, .2, 1) .2s forwards; }
+
+@keyframes tf-intro-glow { to { opacity: 1; } }
+@keyframes tf-intro-fly {
+  0%   { opacity: 0; transform: translateX(-70vw) skewX(-18deg) scaleX(1.25); filter: blur(10px); }
+  55%  { opacity: 1; transform: translateX(14px) skewX(4deg) scaleX(.96); filter: blur(0); }
+  75%  { transform: translateX(-4px) skewX(-1deg) scaleX(1.01); }
+  88%  { transform: translateX(0) scale(1.05); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes tf-intro-trail {
+  0%   { opacity: 1; transform: scaleX(1); }
+  50%  { opacity: .9; transform: scaleX(.55); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
+@keyframes tf-intro-draw {
+  from { clip-path: inset(0 100% 0 0); transform: translateX(-12px); }
+  to   { clip-path: inset(0 0 0 0); transform: none; }
+}
+@keyframes tf-intro-shine { to { background-position: -30% 0; } }
+@keyframes tf-intro-rise { to { opacity: 1; transform: none; } }
+@keyframes tf-intro-load { to { transform: scaleX(1); } }
+@keyframes tf-intro-lift {
+  0%   { transform: none; visibility: visible; }
+  99%  { visibility: visible; }
+  100% { transform: translateY(-100%); visibility: hidden; pointer-events: none; }
+}
+@keyframes tf-intro-fade { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+/* Motion off: the finished lockup simply appears, then fades away. */
+@media (prefers-reduced-motion: reduce) {
+  .tf-intro { animation: tf-intro-fade .4s ease 1.1s forwards; }
+  .tf-intro-glow, .tf-intro-mark, .tf-intro-word, .tf-intro-tagline { animation: none; opacity: 1; transform: none; filter: none; clip-path: none; }
+  .tf-intro-trail, .tf-intro-shine, .tf-intro-bar { display: none; }
+}
